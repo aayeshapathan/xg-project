@@ -1,0 +1,9 @@
+step,excluded,remaining
+all shot events extracted,0,53632.0
+duplicate event ids,0,53632.0
+penalty shoot-out (period 5),336,53296.0
+missing shot location,0,53296.0
+location outside pitch bounds,3,53293.0
+missing outcome,0,53293.0
+penalties (evaluated separately),624,52669.0
+own-goal events (never Shot events; not in target),205,

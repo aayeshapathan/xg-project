@@ -1,0 +1,47 @@
+\begin{tabular}{p{3.0cm}p{1.5cm}p{1.45cm}p{10.35cm}}
+\toprule
+Feature & Group & Type & Definition \\
+\midrule
+\texttt{shot\_x} & basic & numeric & Shot x-coordinate (0-120, attack towards x=120 after direction normalisation). \\
+\texttt{shot\_y} & basic & numeric & Shot y-coordinate (0-80; 40 is the pitch centre line). \\
+\texttt{distance} & basic & numeric & Euclidean distance from the shot to the goal centre (120,40). \\
+\texttt{angle} & basic & numeric & Angle (rad) subtended by the goal mouth: arccos(u.v/\textbar{}u\textbar{}\textbar{}v\textbar{}), u,v = vectors from the shot to the two posts. \\
+\texttt{body\_part} & basic & categorical & Body part used (Right Foot, Left Foot, Head, Other). \\
+\texttt{technique} & basic & categorical & Shot technique (Normal, Volley, Half Volley, Lob, Overhead Kick, Backheel, Diving Header). \\
+\texttt{shot\_type} & basic & categorical & Open Play, Free Kick, Corner or Kick Off (penalties excluded from the primary model). \\
+\texttt{first\_time} & basic & binary & Shot taken first time (no control touch). \\
+\texttt{under\_pressure} & basic & binary & Shooter under defensive pressure (StatsBomb annotation). \\
+\texttt{one\_on\_one} & basic & binary & One-on-one with the goalkeeper (annotation at the shot). \\
+\texttt{open\_goal} & basic & binary & Open-goal annotation at the shot. \\
+\texttt{follows\_dribble} & basic & binary & Shot immediately follows a dribble. \\
+\texttt{play\_pattern} & basic & categorical & Play pattern of the possession (Regular Play, From Corner, From Counter, ...). \\
+\texttt{ff\_available} & freeze-frame & binary & Shot has a freeze-frame (missingness indicator; when 0 all freeze-frame features are missing and imputed). \\
+\texttt{gk\_visible} & freeze-frame & binary & Opposing goalkeeper visible in the freeze-frame (missingness indicator). \\
+\texttt{gk\_dist\_goal\_line} & freeze-frame & numeric & Goalkeeper distance from the goal line: 120 - gk\_x (equivalent to GK x-position). \\
+\texttt{gk\_off\_centre} & freeze-frame & numeric & Goalkeeper lateral displacement from the goal centre: \textbar{}gk\_y - 40\textbar{}. \\
+\texttt{gk\_line\_offset} & freeze-frame & numeric & Perpendicular distance of the goalkeeper from the shooter-to-goal-centre line (positioning relative to the shot line). \\
+\texttt{gk\_dist\_shooter} & freeze-frame & numeric & Distance between shooter and goalkeeper. \\
+\texttt{gk\_coverage} & freeze-frame & numeric & Fraction of the goal-mouth angle blocked by the goalkeeper modelled as a disc of radius 1.0. \\
+\texttt{nearest\_def\_dist} & freeze-frame & numeric & Distance to the nearest visible opposing outfield player. \\
+\texttt{mean\_def\_dist} & freeze-frame & numeric & Mean distance to visible opposing outfield players. \\
+\texttt{n\_def\_in\_lane} & freeze-frame & numeric & Opposing outfield players inside the triangle (shooter, post 1, post 2). \\
+\texttt{n\_def\_ahead} & freeze-frame & numeric & Opposing outfield players between the shooter and the goal line (x greater than shooter x). \\
+\texttt{n\_def\_within\_2} & freeze-frame & numeric & Opposing outfield players within 2 units of the shooter. \\
+\texttt{n\_def\_within\_5} & freeze-frame & numeric & Opposing outfield players within 5 units of the shooter. \\
+\texttt{n\_def\_visible} & freeze-frame & numeric & Number of visible opposing outfield players. \\
+\texttt{n\_teammates\_visible} & freeze-frame & numeric & Number of visible teammates (excluding the shooter). \\
+\texttt{def\_density} & freeze-frame & numeric & Gaussian-kernel defender density: sum\_i exp(-d\_i\textasciicircum{}2/(2*3.0\textasciicircum{}2)). \\
+\texttt{lane\_obstruction} & freeze-frame & numeric & Fraction of the goal-mouth angle blocked by the union of outfield defenders (discs, radius 0.5). \\
+\texttt{open\_goal\_fraction} & freeze-frame & numeric & 1 - fraction of the goal-mouth angle blocked by defenders and goalkeeper together. \\
+\texttt{follows\_pass} & passing & binary & Shot has a key pass (StatsBomb key\_pass\_id) preceding it. \\
+\texttt{pass\_length} & passing & numeric & Length of the key pass (missing if none). \\
+\texttt{pass\_height} & passing & categorical & Key-pass height (Ground, Low, High Pass; None if no key pass). \\
+\texttt{pass\_through\_ball} & passing & binary & Key pass was a through ball. \\
+\texttt{pass\_cross} & passing & binary & Key pass was a cross. \\
+\texttt{prev\_shot\_outcome} & rebound & categorical & Outcome of the previous shot by the same team in the same possession ('None' = not a follow-up shot; this doubles as the rebound indicator). \\
+\texttt{time\_since\_prev\_shot} & rebound & numeric & Seconds since the previous shot in the possession, capped at 30 (cap also used when there is none). \\
+\texttt{minute} & match & numeric & Match minute of the shot. \\
+\texttt{half} & match & numeric & Period of the match (1,2 = halves; 3,4 = extra time). \\
+\texttt{possession\_duration} & match & numeric & Seconds from the first event of the possession to the shot. \\
+\bottomrule
+\end{tabular}

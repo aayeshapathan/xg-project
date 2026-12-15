@@ -1,0 +1,251 @@
+match_id,competition_id,season_id,competition_name,season_name,match_date,home_team,away_team,data_version,competition_label
+3920384,1267,107,African Cup of Nations,2023,2024-01-13,Côte d'Ivoire,Guinea-Bissau,1.1.0,African Cup of Nations 2023
+3920385,1267,107,African Cup of Nations,2023,2024-01-14,Egypt,Mozambique,1.1.0,African Cup of Nations 2023
+3920386,1267,107,African Cup of Nations,2023,2024-01-14,Nigeria,Equatorial Guinea,1.1.0,African Cup of Nations 2023
+3920387,1267,107,African Cup of Nations,2023,2024-01-14,Ghana,Cape Verde Islands,1.1.0,African Cup of Nations 2023
+3920388,1267,107,African Cup of Nations,2023,2024-01-15,Senegal,Gambia,1.1.0,African Cup of Nations 2023
+3920389,1267,107,African Cup of Nations,2023,2024-01-15,Cameroon,Guinea,1.1.0,African Cup of Nations 2023
+3920390,1267,107,African Cup of Nations,2023,2024-01-15,Algeria,Angola,1.1.0,African Cup of Nations 2023
+3920391,1267,107,African Cup of Nations,2023,2024-01-16,Mali,South Africa,1.1.0,African Cup of Nations 2023
+3920392,1267,107,African Cup of Nations,2023,2024-01-16,Burkina Faso,Mauritania,1.1.0,African Cup of Nations 2023
+3920393,1267,107,African Cup of Nations,2023,2024-01-16,Tunisia,Namibia,1.1.0,African Cup of Nations 2023
+3920394,1267,107,African Cup of Nations,2023,2024-01-17,Morocco,Tanzania,1.1.0,African Cup of Nations 2023
+3920395,1267,107,African Cup of Nations,2023,2024-01-17,Congo DR,Zambia,1.1.0,African Cup of Nations 2023
+3920396,1267,107,African Cup of Nations,2023,2024-01-18,Egypt,Ghana,1.1.0,African Cup of Nations 2023
+3920397,1267,107,African Cup of Nations,2023,2024-01-18,Equatorial Guinea,Guinea-Bissau,1.1.0,African Cup of Nations 2023
+3920398,1267,107,African Cup of Nations,2023,2024-01-18,Côte d'Ivoire,Nigeria,1.1.0,African Cup of Nations 2023
+3920399,1267,107,African Cup of Nations,2023,2024-01-19,Cape Verde Islands,Mozambique,1.1.0,African Cup of Nations 2023
+3920400,1267,107,African Cup of Nations,2023,2024-01-19,Senegal,Cameroon,1.1.0,African Cup of Nations 2023
+3920401,1267,107,African Cup of Nations,2023,2024-01-19,Guinea,Gambia,1.1.0,African Cup of Nations 2023
+3920402,1267,107,African Cup of Nations,2023,2024-01-20,Algeria,Burkina Faso,1.1.0,African Cup of Nations 2023
+3920403,1267,107,African Cup of Nations,2023,2024-01-20,Mauritania,Angola,1.1.0,African Cup of Nations 2023
+3920404,1267,107,African Cup of Nations,2023,2024-01-20,Tunisia,Mali,1.1.0,African Cup of Nations 2023
+3920405,1267,107,African Cup of Nations,2023,2024-01-21,Morocco,Congo DR,1.1.0,African Cup of Nations 2023
+3920406,1267,107,African Cup of Nations,2023,2024-01-21,Zambia,Tanzania,1.1.0,African Cup of Nations 2023
+3920407,1267,107,African Cup of Nations,2023,2024-01-21,South Africa,Namibia,1.1.0,African Cup of Nations 2023
+3920408,1267,107,African Cup of Nations,2023,2024-01-22,Equatorial Guinea,Côte d'Ivoire,1.1.0,African Cup of Nations 2023
+3920409,1267,107,African Cup of Nations,2023,2024-01-22,Guinea-Bissau,Nigeria,1.1.0,African Cup of Nations 2023
+3920410,1267,107,African Cup of Nations,2023,2024-01-22,Mozambique,Ghana,1.1.0,African Cup of Nations 2023
+3920411,1267,107,African Cup of Nations,2023,2024-01-22,Cape Verde Islands,Egypt,1.1.0,African Cup of Nations 2023
+3920412,1267,107,African Cup of Nations,2023,2024-01-23,Guinea,Senegal,1.1.0,African Cup of Nations 2023
+3920413,1267,107,African Cup of Nations,2023,2024-01-23,Gambia,Cameroon,1.1.0,African Cup of Nations 2023
+3920414,1267,107,African Cup of Nations,2023,2024-01-23,Angola,Burkina Faso,1.1.0,African Cup of Nations 2023
+3920415,1267,107,African Cup of Nations,2023,2024-01-23,Mauritania,Algeria,1.1.0,African Cup of Nations 2023
+3920416,1267,107,African Cup of Nations,2023,2024-01-24,South Africa,Tunisia,1.1.0,African Cup of Nations 2023
+3920417,1267,107,African Cup of Nations,2023,2024-01-24,Namibia,Mali,1.1.0,African Cup of Nations 2023
+3920418,1267,107,African Cup of Nations,2023,2024-01-24,Tanzania,Congo DR,1.1.0,African Cup of Nations 2023
+3920419,1267,107,African Cup of Nations,2023,2024-01-24,Zambia,Morocco,1.1.0,African Cup of Nations 2023
+3922237,1267,107,African Cup of Nations,2023,2024-01-27,Angola,Namibia,1.1.0,African Cup of Nations 2023
+3922238,1267,107,African Cup of Nations,2023,2024-01-27,Nigeria,Cameroon,1.1.0,African Cup of Nations 2023
+3922239,1267,107,African Cup of Nations,2023,2024-01-28,Equatorial Guinea,Guinea,1.1.0,African Cup of Nations 2023
+3922240,1267,107,African Cup of Nations,2023,2024-01-28,Egypt,Congo DR,1.1.0,African Cup of Nations 2023
+3922241,1267,107,African Cup of Nations,2023,2024-01-29,Cape Verde Islands,Mauritania,1.1.0,African Cup of Nations 2023
+3922242,1267,107,African Cup of Nations,2023,2024-01-29,Senegal,Côte d'Ivoire,1.1.0,African Cup of Nations 2023
+3922243,1267,107,African Cup of Nations,2023,2024-01-30,Morocco,South Africa,1.1.0,African Cup of Nations 2023
+3922244,1267,107,African Cup of Nations,2023,2024-01-30,Mali,Burkina Faso,1.1.0,African Cup of Nations 2023
+3922321,1267,107,African Cup of Nations,2023,2024-02-02,Nigeria,Angola,1.1.0,African Cup of Nations 2023
+3922356,1267,107,African Cup of Nations,2023,2024-02-02,Congo DR,Guinea,1.1.0,African Cup of Nations 2023
+3922658,1267,107,African Cup of Nations,2023,2024-02-03,Cape Verde Islands,South Africa,1.1.0,African Cup of Nations 2023
+3922659,1267,107,African Cup of Nations,2023,2024-02-03,Mali,Côte d'Ivoire,1.1.0,African Cup of Nations 2023
+3922837,1267,107,African Cup of Nations,2023,2024-02-07,Nigeria,South Africa,1.1.0,African Cup of Nations 2023
+3922838,1267,107,African Cup of Nations,2023,2024-02-07,Côte d'Ivoire,Congo DR,1.1.0,African Cup of Nations 2023
+3923880,1267,107,African Cup of Nations,2023,2024-02-10,South Africa,Congo DR,1.1.0,African Cup of Nations 2023
+3923881,1267,107,African Cup of Nations,2023,2024-02-11,Nigeria,Côte d'Ivoire,1.1.0,African Cup of Nations 2023
+3939969,223,282,Copa America,2024,2024-06-21,Argentina,Canada,1.1.0,Copa America 2024
+3939970,223,282,Copa America,2024,2024-06-22,Peru,Chile,1.1.0,Copa America 2024
+3939972,223,282,Copa America,2024,2024-06-22,Ecuador,Venezuela,1.1.0,Copa America 2024
+3939971,223,282,Copa America,2024,2024-06-23,Mexico,Jamaica,1.1.0,Copa America 2024
+3939974,223,282,Copa America,2024,2024-06-23,United States,Bolivia,1.1.0,Copa America 2024
+3939973,223,282,Copa America,2024,2024-06-24,Uruguay,Panama,1.1.0,Copa America 2024
+3939975,223,282,Copa America,2024,2024-06-24,Colombia,Paraguay,1.1.0,Copa America 2024
+3939976,223,282,Copa America,2024,2024-06-25,Brazil,Costa Rica,1.1.0,Copa America 2024
+3939978,223,282,Copa America,2024,2024-06-25,Peru,Canada,1.1.0,Copa America 2024
+3939977,223,282,Copa America,2024,2024-06-26,Chile,Argentina,1.1.0,Copa America 2024
+3939980,223,282,Copa America,2024,2024-06-26,Ecuador,Jamaica,1.1.0,Copa America 2024
+3939979,223,282,Copa America,2024,2024-06-27,Venezuela,Mexico,1.1.0,Copa America 2024
+3939981,223,282,Copa America,2024,2024-06-27,Panama,United States,1.1.0,Copa America 2024
+3939982,223,282,Copa America,2024,2024-06-28,Uruguay,Bolivia,1.1.0,Copa America 2024
+3939984,223,282,Copa America,2024,2024-06-28,Colombia,Costa Rica,1.1.0,Copa America 2024
+3939983,223,282,Copa America,2024,2024-06-29,Paraguay,Brazil,1.1.0,Copa America 2024
+3939985,223,282,Copa America,2024,2024-06-30,Canada,Chile,1.1.0,Copa America 2024
+3939986,223,282,Copa America,2024,2024-06-30,Argentina,Peru,1.1.0,Copa America 2024
+3939987,223,282,Copa America,2024,2024-07-01,Jamaica,Venezuela,1.1.0,Copa America 2024
+3939988,223,282,Copa America,2024,2024-07-01,Mexico,Ecuador,1.1.0,Copa America 2024
+3939989,223,282,Copa America,2024,2024-07-02,Bolivia,Panama,1.1.0,Copa America 2024
+3939990,223,282,Copa America,2024,2024-07-02,United States,Uruguay,1.1.0,Copa America 2024
+3939991,223,282,Copa America,2024,2024-07-03,Brazil,Colombia,1.1.0,Copa America 2024
+3939992,223,282,Copa America,2024,2024-07-03,Costa Rica,Paraguay,1.1.0,Copa America 2024
+3942228,223,282,Copa America,2024,2024-07-05,Argentina,Ecuador,1.1.0,Copa America 2024
+3942229,223,282,Copa America,2024,2024-07-06,Venezuela,Canada,1.1.0,Copa America 2024
+3942416,223,282,Copa America,2024,2024-07-06,Colombia,Panama,1.1.0,Copa America 2024
+3942415,223,282,Copa America,2024,2024-07-07,Uruguay,Brazil,1.1.0,Copa America 2024
+3942785,223,282,Copa America,2024,2024-07-10,Argentina,Canada,1.1.0,Copa America 2024
+3942852,223,282,Copa America,2024,2024-07-11,Uruguay,Colombia,1.1.0,Copa America 2024
+3943076,223,282,Copa America,2024,2024-07-14,Canada,Uruguay,1.1.0,Copa America 2024
+3943077,223,282,Copa America,2024,2024-07-15,Argentina,Colombia,1.1.0,Copa America 2024
+3857286,43,106,FIFA World Cup,2022,2022-11-20,Qatar,Ecuador,1.1.0,FIFA World Cup 2022
+3857271,43,106,FIFA World Cup,2022,2022-11-21,England,Iran,1.1.0,FIFA World Cup 2022
+3857282,43,106,FIFA World Cup,2022,2022-11-21,United States,Wales,1.1.0,FIFA World Cup 2022
+3857285,43,106,FIFA World Cup,2022,2022-11-21,Senegal,Netherlands,1.1.0,FIFA World Cup 2022
+3857254,43,106,FIFA World Cup,2022,2022-11-22,Denmark,Tunisia,1.1.0,FIFA World Cup 2022
+3857265,43,106,FIFA World Cup,2022,2022-11-22,Mexico,Poland,1.1.0,FIFA World Cup 2022
+3857279,43,106,FIFA World Cup,2022,2022-11-22,France,Australia,1.1.0,FIFA World Cup 2022
+3857300,43,106,FIFA World Cup,2022,2022-11-22,Argentina,Saudi Arabia,1.1.0,FIFA World Cup 2022
+3857268,43,106,FIFA World Cup,2022,2022-11-23,Belgium,Canada,1.1.0,FIFA World Cup 2022
+3857277,43,106,FIFA World Cup,2022,2022-11-23,Morocco,Croatia,1.1.0,FIFA World Cup 2022
+3857284,43,106,FIFA World Cup,2022,2022-11-23,Germany,Japan,1.1.0,FIFA World Cup 2022
+3857291,43,106,FIFA World Cup,2022,2022-11-23,Spain,Costa Rica,1.1.0,FIFA World Cup 2022
+3857258,43,106,FIFA World Cup,2022,2022-11-24,Brazil,Serbia,1.1.0,FIFA World Cup 2022
+3857287,43,106,FIFA World Cup,2022,2022-11-24,Uruguay,South Korea,1.1.0,FIFA World Cup 2022
+3857290,43,106,FIFA World Cup,2022,2022-11-24,Switzerland,Cameroon,1.1.0,FIFA World Cup 2022
+3857298,43,106,FIFA World Cup,2022,2022-11-24,Portugal,Ghana,1.1.0,FIFA World Cup 2022
+3857272,43,106,FIFA World Cup,2022,2022-11-25,England,United States,1.1.0,FIFA World Cup 2022
+3857273,43,106,FIFA World Cup,2022,2022-11-25,Wales,Iran,1.1.0,FIFA World Cup 2022
+3857274,43,106,FIFA World Cup,2022,2022-11-25,Netherlands,Ecuador,1.1.0,FIFA World Cup 2022
+3857301,43,106,FIFA World Cup,2022,2022-11-25,Qatar,Senegal,1.1.0,FIFA World Cup 2022
+3857266,43,106,FIFA World Cup,2022,2022-11-26,France,Denmark,1.1.0,FIFA World Cup 2022
+3857288,43,106,FIFA World Cup,2022,2022-11-26,Tunisia,Australia,1.1.0,FIFA World Cup 2022
+3857289,43,106,FIFA World Cup,2022,2022-11-26,Argentina,Mexico,1.1.0,FIFA World Cup 2022
+3857297,43,106,FIFA World Cup,2022,2022-11-26,Poland,Saudi Arabia,1.1.0,FIFA World Cup 2022
+3857263,43,106,FIFA World Cup,2022,2022-11-27,Spain,Germany,1.1.0,FIFA World Cup 2022
+3857281,43,106,FIFA World Cup,2022,2022-11-27,Croatia,Canada,1.1.0,FIFA World Cup 2022
+3857283,43,106,FIFA World Cup,2022,2022-11-27,Belgium,Morocco,1.1.0,FIFA World Cup 2022
+3857295,43,106,FIFA World Cup,2022,2022-11-27,Japan,Costa Rica,1.1.0,FIFA World Cup 2022
+3857259,43,106,FIFA World Cup,2022,2022-11-28,Cameroon,Serbia,1.1.0,FIFA World Cup 2022
+3857269,43,106,FIFA World Cup,2022,2022-11-28,Brazil,Switzerland,1.1.0,FIFA World Cup 2022
+3857270,43,106,FIFA World Cup,2022,2022-11-28,Portugal,Uruguay,1.1.0,FIFA World Cup 2022
+3857299,43,106,FIFA World Cup,2022,2022-11-28,South Korea,Ghana,1.1.0,FIFA World Cup 2022
+3857261,43,106,FIFA World Cup,2022,2022-11-29,Wales,England,1.1.0,FIFA World Cup 2022
+3857267,43,106,FIFA World Cup,2022,2022-11-29,Ecuador,Senegal,1.1.0,FIFA World Cup 2022
+3857278,43,106,FIFA World Cup,2022,2022-11-29,Iran,United States,1.1.0,FIFA World Cup 2022
+3857294,43,106,FIFA World Cup,2022,2022-11-29,Netherlands,Qatar,1.1.0,FIFA World Cup 2022
+3857257,43,106,FIFA World Cup,2022,2022-11-30,Australia,Denmark,1.1.0,FIFA World Cup 2022
+3857260,43,106,FIFA World Cup,2022,2022-11-30,Saudi Arabia,Mexico,1.1.0,FIFA World Cup 2022
+3857264,43,106,FIFA World Cup,2022,2022-11-30,Poland,Argentina,1.1.0,FIFA World Cup 2022
+3857275,43,106,FIFA World Cup,2022,2022-11-30,Tunisia,France,1.1.0,FIFA World Cup 2022
+3857255,43,106,FIFA World Cup,2022,2022-12-01,Japan,Spain,1.1.0,FIFA World Cup 2022
+3857276,43,106,FIFA World Cup,2022,2022-12-01,Canada,Morocco,1.1.0,FIFA World Cup 2022
+3857292,43,106,FIFA World Cup,2022,2022-12-01,Costa Rica,Germany,1.1.0,FIFA World Cup 2022
+3857296,43,106,FIFA World Cup,2022,2022-12-01,Croatia,Belgium,1.1.0,FIFA World Cup 2022
+3857256,43,106,FIFA World Cup,2022,2022-12-02,Serbia,Switzerland,1.1.0,FIFA World Cup 2022
+3857262,43,106,FIFA World Cup,2022,2022-12-02,South Korea,Portugal,1.1.0,FIFA World Cup 2022
+3857280,43,106,FIFA World Cup,2022,2022-12-02,Cameroon,Brazil,1.1.0,FIFA World Cup 2022
+3857293,43,106,FIFA World Cup,2022,2022-12-02,Ghana,Uruguay,1.1.0,FIFA World Cup 2022
+3869117,43,106,FIFA World Cup,2022,2022-12-03,Netherlands,United States,1.1.0,FIFA World Cup 2022
+3869151,43,106,FIFA World Cup,2022,2022-12-03,Argentina,Australia,1.1.0,FIFA World Cup 2022
+3869118,43,106,FIFA World Cup,2022,2022-12-04,England,Senegal,1.1.0,FIFA World Cup 2022
+3869152,43,106,FIFA World Cup,2022,2022-12-04,France,Poland,1.1.0,FIFA World Cup 2022
+3869219,43,106,FIFA World Cup,2022,2022-12-05,Japan,Croatia,1.1.0,FIFA World Cup 2022
+3869253,43,106,FIFA World Cup,2022,2022-12-05,Brazil,South Korea,1.1.0,FIFA World Cup 2022
+3869220,43,106,FIFA World Cup,2022,2022-12-06,Morocco,Spain,1.1.0,FIFA World Cup 2022
+3869254,43,106,FIFA World Cup,2022,2022-12-06,Portugal,Switzerland,1.1.0,FIFA World Cup 2022
+3869321,43,106,FIFA World Cup,2022,2022-12-09,Netherlands,Argentina,1.1.0,FIFA World Cup 2022
+3869420,43,106,FIFA World Cup,2022,2022-12-09,Croatia,Brazil,1.1.0,FIFA World Cup 2022
+3869354,43,106,FIFA World Cup,2022,2022-12-10,England,France,1.1.0,FIFA World Cup 2022
+3869486,43,106,FIFA World Cup,2022,2022-12-10,Morocco,Portugal,1.1.0,FIFA World Cup 2022
+3869519,43,106,FIFA World Cup,2022,2022-12-13,Argentina,Croatia,1.1.0,FIFA World Cup 2022
+3869552,43,106,FIFA World Cup,2022,2022-12-14,France,Morocco,1.1.0,FIFA World Cup 2022
+3869684,43,106,FIFA World Cup,2022,2022-12-17,Croatia,Morocco,1.1.0,FIFA World Cup 2022
+3869685,43,106,FIFA World Cup,2022,2022-12-18,Argentina,France,1.1.0,FIFA World Cup 2022
+3788741,55,43,UEFA Euro,2020,2021-06-11,Turkey,Italy,1.1.0,UEFA Euro 2020
+3788742,55,43,UEFA Euro,2020,2021-06-12,Denmark,Finland,1.1.0,UEFA Euro 2020
+3788743,55,43,UEFA Euro,2020,2021-06-12,Belgium,Russia,1.1.0,UEFA Euro 2020
+3788744,55,43,UEFA Euro,2020,2021-06-12,Wales,Switzerland,1.1.0,UEFA Euro 2020
+3788745,55,43,UEFA Euro,2020,2021-06-13,England,Croatia,1.1.0,UEFA Euro 2020
+3788746,55,43,UEFA Euro,2020,2021-06-13,Netherlands,Ukraine,1.1.0,UEFA Euro 2020
+3788747,55,43,UEFA Euro,2020,2021-06-13,Austria,North Macedonia,1.1.0,UEFA Euro 2020
+3788748,55,43,UEFA Euro,2020,2021-06-14,Scotland,Czech Republic,1.1.0,UEFA Euro 2020
+3788749,55,43,UEFA Euro,2020,2021-06-14,Poland,Slovakia,1.1.0,UEFA Euro 2020
+3788750,55,43,UEFA Euro,2020,2021-06-14,Spain,Sweden,1.1.0,UEFA Euro 2020
+3788751,55,43,UEFA Euro,2020,2021-06-15,France,Germany,1.1.0,UEFA Euro 2020
+3788752,55,43,UEFA Euro,2020,2021-06-15,Hungary,Portugal,1.1.0,UEFA Euro 2020
+3788753,55,43,UEFA Euro,2020,2021-06-16,Finland,Russia,1.1.0,UEFA Euro 2020
+3788754,55,43,UEFA Euro,2020,2021-06-16,Italy,Switzerland,1.1.0,UEFA Euro 2020
+3788755,55,43,UEFA Euro,2020,2021-06-16,Turkey,Wales,1.1.0,UEFA Euro 2020
+3788756,55,43,UEFA Euro,2020,2021-06-17,Netherlands,Austria,1.1.0,UEFA Euro 2020
+3788757,55,43,UEFA Euro,2020,2021-06-17,Denmark,Belgium,1.1.0,UEFA Euro 2020
+3788758,55,43,UEFA Euro,2020,2021-06-17,Ukraine,North Macedonia,1.1.0,UEFA Euro 2020
+3788759,55,43,UEFA Euro,2020,2021-06-18,England,Scotland,1.1.0,UEFA Euro 2020
+3788760,55,43,UEFA Euro,2020,2021-06-18,Croatia,Czech Republic,1.1.0,UEFA Euro 2020
+3788761,55,43,UEFA Euro,2020,2021-06-18,Sweden,Slovakia,1.1.0,UEFA Euro 2020
+3788762,55,43,UEFA Euro,2020,2021-06-19,Spain,Poland,1.1.0,UEFA Euro 2020
+3788763,55,43,UEFA Euro,2020,2021-06-19,Hungary,France,1.1.0,UEFA Euro 2020
+3788764,55,43,UEFA Euro,2020,2021-06-19,Portugal,Germany,1.1.0,UEFA Euro 2020
+3788765,55,43,UEFA Euro,2020,2021-06-20,Switzerland,Turkey,1.1.0,UEFA Euro 2020
+3788766,55,43,UEFA Euro,2020,2021-06-20,Italy,Wales,1.1.0,UEFA Euro 2020
+3788767,55,43,UEFA Euro,2020,2021-06-21,Ukraine,Austria,1.1.0,UEFA Euro 2020
+3788768,55,43,UEFA Euro,2020,2021-06-21,Finland,Belgium,1.1.0,UEFA Euro 2020
+3788769,55,43,UEFA Euro,2020,2021-06-21,Russia,Denmark,1.1.0,UEFA Euro 2020
+3788770,55,43,UEFA Euro,2020,2021-06-21,North Macedonia,Netherlands,1.1.0,UEFA Euro 2020
+3788771,55,43,UEFA Euro,2020,2021-06-22,Croatia,Scotland,1.1.0,UEFA Euro 2020
+3788772,55,43,UEFA Euro,2020,2021-06-22,Czech Republic,England,1.1.0,UEFA Euro 2020
+3788773,55,43,UEFA Euro,2020,2021-06-23,Portugal,France,1.1.0,UEFA Euro 2020
+3788774,55,43,UEFA Euro,2020,2021-06-23,Germany,Hungary,1.1.0,UEFA Euro 2020
+3788775,55,43,UEFA Euro,2020,2021-06-23,Slovakia,Spain,1.1.0,UEFA Euro 2020
+3788776,55,43,UEFA Euro,2020,2021-06-23,Sweden,Poland,1.1.0,UEFA Euro 2020
+3794685,55,43,UEFA Euro,2020,2021-06-26,Italy,Austria,1.1.0,UEFA Euro 2020
+3794689,55,43,UEFA Euro,2020,2021-06-26,Wales,Denmark,1.1.0,UEFA Euro 2020
+3794687,55,43,UEFA Euro,2020,2021-06-27,Belgium,Portugal,1.1.0,UEFA Euro 2020
+3794690,55,43,UEFA Euro,2020,2021-06-27,Netherlands,Czech Republic,1.1.0,UEFA Euro 2020
+3794686,55,43,UEFA Euro,2020,2021-06-28,Croatia,Spain,1.1.0,UEFA Euro 2020
+3794691,55,43,UEFA Euro,2020,2021-06-28,France,Switzerland,1.1.0,UEFA Euro 2020
+3794688,55,43,UEFA Euro,2020,2021-06-29,England,Germany,1.1.0,UEFA Euro 2020
+3794692,55,43,UEFA Euro,2020,2021-06-29,Sweden,Ukraine,1.1.0,UEFA Euro 2020
+3795107,55,43,UEFA Euro,2020,2021-07-02,Belgium,Italy,1.1.0,UEFA Euro 2020
+3795108,55,43,UEFA Euro,2020,2021-07-02,Switzerland,Spain,1.1.0,UEFA Euro 2020
+3795109,55,43,UEFA Euro,2020,2021-07-03,Czech Republic,Denmark,1.1.0,UEFA Euro 2020
+3795187,55,43,UEFA Euro,2020,2021-07-03,Ukraine,England,1.1.0,UEFA Euro 2020
+3795220,55,43,UEFA Euro,2020,2021-07-06,Italy,Spain,1.1.0,UEFA Euro 2020
+3795221,55,43,UEFA Euro,2020,2021-07-07,England,Denmark,1.1.0,UEFA Euro 2020
+3795506,55,43,UEFA Euro,2020,2021-07-11,Italy,England,1.1.0,UEFA Euro 2020
+3930158,55,282,UEFA Euro,2024,2024-06-14,Germany,Scotland,1.1.0,UEFA Euro 2024
+3930159,55,282,UEFA Euro,2024,2024-06-15,Hungary,Switzerland,1.1.0,UEFA Euro 2024
+3930160,55,282,UEFA Euro,2024,2024-06-15,Spain,Croatia,1.1.0,UEFA Euro 2024
+3930161,55,282,UEFA Euro,2024,2024-06-15,Italy,Albania,1.1.0,UEFA Euro 2024
+3930162,55,282,UEFA Euro,2024,2024-06-16,Slovenia,Denmark,1.1.0,UEFA Euro 2024
+3930163,55,282,UEFA Euro,2024,2024-06-16,Serbia,England,1.1.0,UEFA Euro 2024
+3938637,55,282,UEFA Euro,2024,2024-06-16,Poland,Netherlands,1.1.0,UEFA Euro 2024
+3930164,55,282,UEFA Euro,2024,2024-06-17,Belgium,Slovakia,1.1.0,UEFA Euro 2024
+3930165,55,282,UEFA Euro,2024,2024-06-17,Austria,France,1.1.0,UEFA Euro 2024
+3938638,55,282,UEFA Euro,2024,2024-06-17,Romania,Ukraine,1.1.0,UEFA Euro 2024
+3930166,55,282,UEFA Euro,2024,2024-06-18,Portugal,Czech Republic,1.1.0,UEFA Euro 2024
+3938639,55,282,UEFA Euro,2024,2024-06-18,Turkey,Georgia,1.1.0,UEFA Euro 2024
+3930167,55,282,UEFA Euro,2024,2024-06-19,Croatia,Albania,1.1.0,UEFA Euro 2024
+3930168,55,282,UEFA Euro,2024,2024-06-19,Germany,Hungary,1.1.0,UEFA Euro 2024
+3930169,55,282,UEFA Euro,2024,2024-06-19,Scotland,Switzerland,1.1.0,UEFA Euro 2024
+3930170,55,282,UEFA Euro,2024,2024-06-20,Slovenia,Serbia,1.1.0,UEFA Euro 2024
+3930171,55,282,UEFA Euro,2024,2024-06-20,Denmark,England,1.1.0,UEFA Euro 2024
+3930172,55,282,UEFA Euro,2024,2024-06-20,Spain,Italy,1.1.0,UEFA Euro 2024
+3930173,55,282,UEFA Euro,2024,2024-06-21,Netherlands,France,1.1.0,UEFA Euro 2024
+3938640,55,282,UEFA Euro,2024,2024-06-21,Slovakia,Ukraine,1.1.0,UEFA Euro 2024
+3938641,55,282,UEFA Euro,2024,2024-06-21,Poland,Austria,1.1.0,UEFA Euro 2024
+3930174,55,282,UEFA Euro,2024,2024-06-22,Turkey,Portugal,1.1.0,UEFA Euro 2024
+3930175,55,282,UEFA Euro,2024,2024-06-22,Belgium,Romania,1.1.0,UEFA Euro 2024
+3938642,55,282,UEFA Euro,2024,2024-06-22,Georgia,Czech Republic,1.1.0,UEFA Euro 2024
+3930176,55,282,UEFA Euro,2024,2024-06-23,Switzerland,Germany,1.1.0,UEFA Euro 2024
+3930177,55,282,UEFA Euro,2024,2024-06-23,Scotland,Hungary,1.1.0,UEFA Euro 2024
+3930178,55,282,UEFA Euro,2024,2024-06-24,Croatia,Italy,1.1.0,UEFA Euro 2024
+3930179,55,282,UEFA Euro,2024,2024-06-24,Albania,Spain,1.1.0,UEFA Euro 2024
+3930180,55,282,UEFA Euro,2024,2024-06-25,Netherlands,Austria,1.1.0,UEFA Euro 2024
+3930181,55,282,UEFA Euro,2024,2024-06-25,England,Slovenia,1.1.0,UEFA Euro 2024
+3930182,55,282,UEFA Euro,2024,2024-06-25,Denmark,Serbia,1.1.0,UEFA Euro 2024
+3938643,55,282,UEFA Euro,2024,2024-06-25,France,Poland,1.1.0,UEFA Euro 2024
+3930183,55,282,UEFA Euro,2024,2024-06-26,Slovakia,Romania,1.1.0,UEFA Euro 2024
+3930184,55,282,UEFA Euro,2024,2024-06-26,Czech Republic,Turkey,1.1.0,UEFA Euro 2024
+3938644,55,282,UEFA Euro,2024,2024-06-26,Georgia,Portugal,1.1.0,UEFA Euro 2024
+3938645,55,282,UEFA Euro,2024,2024-06-26,Ukraine,Belgium,1.1.0,UEFA Euro 2024
+3940878,55,282,UEFA Euro,2024,2024-06-29,Switzerland,Italy,1.1.0,UEFA Euro 2024
+3940983,55,282,UEFA Euro,2024,2024-06-29,Germany,Denmark,1.1.0,UEFA Euro 2024
+3941017,55,282,UEFA Euro,2024,2024-06-30,England,Slovakia,1.1.0,UEFA Euro 2024
+3941018,55,282,UEFA Euro,2024,2024-06-30,Spain,Georgia,1.1.0,UEFA Euro 2024
+3941019,55,282,UEFA Euro,2024,2024-07-01,France,Belgium,1.1.0,UEFA Euro 2024
+3941020,55,282,UEFA Euro,2024,2024-07-01,Portugal,Slovenia,1.1.0,UEFA Euro 2024
+3941021,55,282,UEFA Euro,2024,2024-07-02,Romania,Netherlands,1.1.0,UEFA Euro 2024
+3941022,55,282,UEFA Euro,2024,2024-07-02,Austria,Turkey,1.1.0,UEFA Euro 2024
+3942226,55,282,UEFA Euro,2024,2024-07-05,Spain,Germany,1.1.0,UEFA Euro 2024
+3942349,55,282,UEFA Euro,2024,2024-07-05,Portugal,France,1.1.0,UEFA Euro 2024
+3942227,55,282,UEFA Euro,2024,2024-07-06,England,Switzerland,1.1.0,UEFA Euro 2024
+3942382,55,282,UEFA Euro,2024,2024-07-06,Netherlands,Turkey,1.1.0,UEFA Euro 2024
+3942752,55,282,UEFA Euro,2024,2024-07-09,Spain,France,1.1.0,UEFA Euro 2024
+3942819,55,282,UEFA Euro,2024,2024-07-10,Netherlands,England,1.1.0,UEFA Euro 2024
+3943043,55,282,UEFA Euro,2024,2024-07-14,Spain,England,1.1.0,UEFA Euro 2024

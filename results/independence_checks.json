@@ -1,0 +1,9 @@
+{
+  "matches_in_both_dev_and_any_test_set": 0,
+  "shot_events_in_both": 0,
+  "competition_seasons_in_both": 0,
+  "calibrators_fitted_on": "held-aside development fold only (303 dev matches)",
+  "hyperparameters_tuned_on": "development folds only, grouped by match",
+  "evaluation_target": "actual goals from the event outcome (never a model output)",
+  "statsbomb_xg_role": "competing predictor scored against actual goals; never a target or a feature"
+}

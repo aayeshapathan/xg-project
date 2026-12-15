@@ -1,0 +1,489 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{xurl}
+\usepackage{balance}
+\usepackage{float}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\fittab}[1]{\begin{adjustbox}{max width=\linewidth}\input{#1}\end{adjustbox}}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+% ---- put your GitHub repository link here (one place, used everywhere) ----
+\newcommand{\githuburl}{https://github.com/YOUR-USERNAME/xg-project}
+
+\begin{document}
+\title{What the Freeze-Frame Adds: An Open, Calibrated Expected Goals Model Tested on Unseen Competitions}
+
+\author{Aayeshasiddiqua Shaikh}
+\affiliation{\institution{Carleton University}\city{Ottawa}\state{Ontario}\country{Canada}}
+
+\begin{abstract}
+Expected goals (xG) models give every shot a probability of being scored. Public models usually describe a shot by where it was taken from and a few tags, while StatsBomb's free data also record where the visible players were at the moment of the shot. I ask how much those player positions (the ``freeze-frame'') add, whether the answer holds on competitions the model never saw, and whether the resulting probabilities can be trusted. Two models, a regularised logistic regression and gradient-boosted trees, are trained on 37{,}487 non-penalty shots from 1{,}517 matches (four complete 2015/16 men's league seasons) and tested once on 5{,}870 shots from 250 matches of five men's international tournaments played between 2021 and 2024. Freeze-frame features lower test log loss by about 0.010 to 0.011 for both models, with match-level bootstrap intervals well clear of zero, and leaving them out costs more than leaving out the basic shot description. Passing context adds a little, rebound and match context add nothing, and gradient boosting cannot be told apart from logistic regression. The open model is comparable to StatsBomb's own xG (difference $-0.0013$, interval $-0.0048$ to $0.0023$). The models are already well calibrated on the test tournaments (total xG within 2\% of actual goals), and Platt or isotonic calibration fitted on held-out development matches does not improve them. Two side results matter in practice: the gain from the freeze-frame shrinks when coordinates are rounded to whole numbers, as they are in the World Cup 2018 data, and the model transfers well to women's tournaments but under-predicts goals in the Indian Super League.
+\end{abstract}
+
+\keywords{expected goals, soccer analytics, freeze-frame, calibration, gradient boosting, StatsBomb Open Data}
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}
+Football produces very few goals, so the score of a single match says little about how well each team played. Expected goals helps by scoring the chances instead of the outcomes: each shot gets a probability of becoming a goal, and the probabilities add up to an expected total for a player, a team or a season \cite{rathke2017}. The idea is old enough that the basic findings are settled. Distance and angle to goal carry most of the signal \cite{pollard1997}, and models improve when they also know where the defenders and goalkeeper are \cite{lucey2015,anzer2021}.
+
+The catch is that the best positional models rely on tracking data that most people cannot get, and commercial xG values come from closed models. StatsBomb's open data offer a middle ground. Every shot comes with a freeze-frame listing the location of each player visible in the broadcast picture at the moment of the shot. That is enough to say where the goalkeeper stood and how much of the goal was blocked, using only free data.
+
+This paper asks one main question: \emph{what do freeze-frame features add to an xG model, and does that benefit carry over to competitions the model has never seen?} Answering it properly needs three things that are easy to skip. The test competitions have to be fully separate from the training data. Every comparison needs an uncertainty estimate, because the differences between reasonable models are small compared with the randomness of goals. And since xG values are used as probabilities, they have to be checked for calibration, not only for ranking shots correctly.
+
+In total the study uses 2{,}124 matches and 52{,}669 non-penalty shots. The models are trained on 1{,}517 matches and 37{,}487 shots from the 2015/16 Premier League, La Liga, Serie A and Ligue 1, and every other match is used only for testing. Figure~\ref{fig:pipeline} shows the whole pipeline.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{../figures/fig_pipeline.png}
+\Description{Flow diagram of seven pipeline steps from StatsBomb data to evaluation.}
+\caption{The pipeline, from the raw StatsBomb files to the final evaluation. Every step is one stage of the script \texttt{xg\_model.py} in the repository.}\label{fig:pipeline}
+\end{figure*}
+
+The study covers a regularised logistic baseline and gradient boosting trained on the StatsBomb open data, explicit Platt and isotonic calibration, log loss, Brier score and calibration curves on held-out competitions, a direct comparison with the provider's own \texttt{statsbomb\_xg} values, and a released model. It also measures how much the freeze-frame features improve calibration, and it follows two rules for honest evaluation: independence of the evaluation data and reporting latency as a curve (Sections~\ref{sec:indep} and~\ref{sec:latency}).
+
+The main findings are:
+\begin{itemize}
+  \item Freeze-frame features give the one large and reliable improvement, on development data and on every group of unseen competitions.
+  \item Passing context adds a small amount. Rebound and match context add nothing, and on the test tournaments they make things very slightly worse.
+  \item Gradient boosting is no better than a well-specified logistic regression, and both are comparable to StatsBomb's own xG.
+  \item The models are well calibrated on the men's test tournaments as a whole. Post-hoc calibration does not help, and the tournament-to-tournament swings in calibration are shared with StatsBomb's model.
+  \item The freeze-frame gain depends on coordinate precision, and the model transfers better to women's international football than to the Indian Super League.
+\end{itemize}
+
+\section{Related Work}
+Pollard and Reep \cite{pollard1997} showed that the probability of scoring falls quickly with distance and narrowing angle, and Rathke \cite{rathke2017} built location-based xG models and used them to study finishing. Lucey et al.\ \cite{lucey2015} added strategic features such as defender proximity and the goalkeeper's position, and found clear gains over location alone. Anzer and Bauer \cite{anzer2021} fitted a goal-probability model to synchronised tracking and event data and again found positional features to be important. Fern{\'a}ndez et al.\ \cite{fernandez2021} and Spearman \cite{spearman2018} placed shot probabilities inside larger models of possession value. On the modelling side, Robberechts and Davis \cite{robberechts2020} studied how much data an xG model needs, and Mead et al.\ \cite{mead2023} examined ways to improve xG models.
+
+For calibration I follow the clinical prediction literature, which argues that predicted probabilities must be checked for calibration as well as discrimination \cite{vancalster2019}. Platt scaling \cite{platt1999} and isotonic regression \cite{zadrozny2002} are the usual post-hoc fixes, and which one works better depends on the model and the sample size \cite{niculescu2005,guo2017}.
+
+\section{Data}
+\subsection{Source and splits}
+All data come from the StatsBomb Open Data repository \cite{statsbomb_open}, downloaded in December 2026. I went through every competition-season in the repository and assigned each one to a role (Table~\ref{tab:splits}). The full list of matches in each split is published with the code.
+
+The open corpus as a whole holds on the order of $10^5$ shots. Much of that total comes from seasons that cover a single club, which I exclude for the reason below, so the study uses 52{,}669 non-penalty shots.
+
+\textbf{Development.} The four complete 2015/16 seasons of the Premier League, La Liga, Serie A and Ligue 1 (1{,}517 matches). All training and tuning uses only these.
+
+\textbf{Excluded seasons.} Many league seasons in the open data cover only one club: every Barcelona match in La Liga from 2004/05 to 2020/21, Bayer Leverkusen in the Bundesliga in 2015/16 and 2023/24, Paris Saint-Germain in Ligue 1 in 2021/22 and 2022/23, Arsenal in the Premier League in 2003/04 and Inter Miami in MLS 2023. I apply one rule to all of them: a men's season in which one team plays every match is left out. With them in, one team and a few of its finishers would make up a large share of the training shots. An earlier version of this work dropped the Barcelona seasons but kept the Leverkusen and PSG ones, which applied the rule inconsistently.
+
+\textbf{Main test set.} Five complete men's international tournaments on the current data version: the World Cup 2022, Euro 2020 and 2024, Copa Am{\'e}rica 2024 and the Africa Cup of Nations 2023 (250 matches). These were not touched until the final evaluation. Copa Am{\'e}rica and AFCON are the tournaments furthest from the training data in style, players and geography.
+
+\textbf{World Cup 2018, reported separately.} The 2018 World Cup is stored in an older data version (1.0.2). Every one of its shot locations is a whole number, against 0.1--1.6\% in the other competitions, and 99.98\% of its freeze-frame coordinates are whole numbers, against about 10\% elsewhere (where coordinates have one decimal place). Mixing it into the main test set would blend a generalisation question with a data-precision question, so I report it on its own and test the effect of rounding directly (Section~\ref{sec:rounding}).
+
+\textbf{Extra tests.} The Indian Super League 2021/22 (115 matches, a full season with play-offs) is a domestic competition very different from the European leagues the model was built on. The four women's tournaments in the data (World Cup 2019 and 2023, Euro 2022 and 2025; 178 matches) form a transfer test. The model is meant for men's football and is never trained on women's matches, so this checks how far it generalises rather than whether it is a women's model.
+
+\begin{table}[t]
+\caption{Matches (M), non-penalty shots and goals by role. All shots have a freeze-frame.}\label{tab:splits}
+{\small
+\fittab{tables/splits.tex}
+}
+\end{table}
+
+\subsection{Data at a glance}
+Table~\ref{tab:glance} summarises how much data each step uses. The training data are 1{,}517 matches, 37{,}487 shots and 3{,}568 goals (a goal rate of 9.5\%). For tuning, these are split into five folds of about 300 matches and 7{,}500 shots each. For the calibration test, one of those folds (303 matches) is held aside and the model is fitted on the other 1{,}214 matches. The test sets together hold another 607 matches and 15{,}182 shots that the models never see during training. Figure~\ref{fig:dataov} shows the shots per competition, and Figure~\ref{fig:shotmap} shows where the training shots were taken and how often they were scored.
+
+\begin{table}[t]
+\caption{How much data is used at each step.}\label{tab:glance}
+{\small
+\begin{tabular}{lrrr}
+\toprule
+ & Matches & Shots & Goals \\
+\midrule
+Matches downloaded & 2{,}124 & -- & -- \\
+Shot events extracted & 2{,}124 & 53{,}632 & -- \\
+Non-penalty shots after cleaning & 2{,}124 & 52{,}669 & 4{,}984 \\
+\midrule
+\textbf{Training (development)} & \textbf{1{,}517} & \textbf{37{,}487} & \textbf{3{,}568} \\
+\quad one CV fold (approx.) & 303 & 7{,}500 & 714 \\
+\quad calibration: model fit & 1{,}214 & 29{,}994 & 2{,}856 \\
+\quad calibration: held-aside fold & 303 & 7{,}493 & 712 \\
+\midrule
+Main test (men's tournaments) & 250 & 5{,}870 & 533 \\
+World Cup 2018 (separate) & 64 & 1{,}638 & 135 \\
+Indian Super League (extra test) & 115 & 3{,}053 & 315 \\
+Women's tournaments (transfer) & 178 & 4{,}621 & 433 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.95\linewidth]{../figures/fig_data_overview.png}
+\Description{Horizontal bar chart of shots per competition, coloured by data role.}
+\caption{Non-penalty shots and matches (m) in every competition used, coloured by role.}\label{fig:dataov}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.85\textwidth]{../figures/fig_shot_map.png}
+\Description{Two hexbin maps of the attacking half showing shot counts and goal rate by location.}
+\caption{Training shots on the attacking half (goal on the right). Left: how many shots come from each area. Right: the share of those shots that were scored.}\label{fig:shotmap}
+\end{figure*}
+
+\subsection{A note on time}
+All development shots come from 2015/16, and the main test tournaments were played between June 2021 and February 2024, five to eight years later. A drop in performance on the test set could therefore come from the change of competition type (international versus club) or from the game changing over time, and this design cannot separate the two. I report every result per tournament so that a reader can see how much they vary, and I return to the point in the limitations.
+
+\subsection{Shots and exclusions}
+One row is taken per shot event, with $y=1$ if the outcome is a goal. Blocked, saved, off-target and woodwork shots are all kept. Of 53{,}632 shot events, I removed 336 penalty shoot-out kicks, 3 shots with locations outside the pitch and 624 penalties taken during play. Penalties are a different kind of event and are only evaluated separately (a constant conversion rate does slightly better than StatsBomb's value on the 84 test penalties, log loss 0.628 versus 0.642). Own goals are separate events in StatsBomb data, so they never enter the target. That leaves 52{,}669 non-penalty shots, including free kicks and corners, with shot type as a feature.
+
+\subsection{Freeze-frames}
+The freeze-frame lists each player visible in the broadcast frame at the moment of the shot, with a location and a teammate flag. It should not be confused with the separate StatsBomb 360 data, which cover every event (not just shots) and add a visible-area polygon. The 360 data exist only for recent tournaments and not for the 2015/16 seasons used for training, so a model that needs them could not be trained on this data; the effect of positional information is therefore measured with the shot freeze-frames, which carry the goalkeeper and defender positions (Section~\ref{sec:cal}). The goalkeeper is found from the player's position name. Every shot in every split has a freeze-frame, and the opposing goalkeeper is visible in 99.9\% of development shots.
+
+\section{Features}
+Every shot is turned into 41 numbers and categories, organised in five groups. This section explains how each one is calculated. Table~\ref{tab:features} lists the exact definition of every feature, and the code is in the function \texttt{freeze\_frame\_features} of \texttt{xg\_model.py}.
+
+\begin{table*}[t]
+\caption{Feature dictionary: all 41 features, their group, type and definition.}\label{tab:features}
+{\footnotesize
+\fittab{tables/features.tex}
+}
+\end{table*}
+
+\subsection{Coordinates and direction}
+StatsBomb uses a $120\times80$ pitch (units are roughly yards) with the team in possession attacking towards $x=120$. The goal centre is $G=(120,40)$ and the posts are $P_1=(120,36)$ and $P_2=(120,44)$, so the goal mouth is 8 units wide. The shooter is at $S=(x,y)$. As a safety check, if the opposing goalkeeper in the freeze-frame stands in the other half ($x<60$), the shot and frame are rotated by 180 degrees. This happened for only 3 shots.
+
+\subsection{Basic shot features (13)}
+\textbf{Location.} The raw $x$ and $y$ of the shot.
+
+\textbf{Distance} to the goal centre:
+\begin{equation}
+d = \sqrt{(120-x)^2 + (40-y)^2}.
+\end{equation}
+
+\textbf{Angle.} The angle the goal mouth covers as seen from the shooter (Figure~\ref{fig:concepts}a). With $u=P_1-S$ and $v=P_2-S$ the vectors to the two posts,
+\begin{equation}
+\theta = \arccos\!\left(\frac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert}\right).
+\end{equation}
+A shot from the penalty spot sees about 37 degrees of goal, a shot from a tight angle a few degrees. Figure~\ref{fig:effects} shows how strongly the goal rate depends on both $d$ and $\theta$.
+
+\textbf{Categories and tags} taken directly from the StatsBomb event: body part (right foot, left foot, head, other), technique (normal, volley, half volley, lob, and so on), shot type (open play, free kick, corner, kick-off), the play pattern of the possession (regular play, counter, from a corner, and so on), and five yes/no tags: first time, under pressure, one-on-one, open goal and follows a dribble.
+
+\subsection{Freeze-frame features (18)}
+The freeze-frame gives, for every visible player, a location and whether they are a teammate. The opposing goalkeeper is the opponent whose position name is ``Goalkeeper'', at $K=(k_x,k_y)$. The other visible opponents are the defenders, at locations $D_1,\dots,D_m$, with distances $d_i=\lVert D_i-S\rVert$ from the shooter.
+
+\textbf{Goalkeeper position} (Figure~\ref{fig:concepts}c):
+\begin{itemize}
+\item distance off the goal line, $120-k_x$ (how far the keeper has come out);
+\item sideways offset from the goal centre, $|k_y-40|$;
+\item distance to the shooter, $\lVert K-S\rVert$ (small when the keeper has closed the shooter down);
+\item offset from the shot line, the perpendicular distance from $K$ to the straight line from $S$ to $G$:
+\begin{equation}
+\delta_K=\frac{\left|(G_x-S_x)(S_y-k_y)-(G_y-S_y)(S_x-k_x)\right|}{\lVert G-S\rVert}.
+\end{equation}
+A keeper standing exactly on the line between the ball and the goal centre has $\delta_K=0$.
+\end{itemize}
+
+\textbf{Defender proximity.} The distance to the nearest defender, $\min_i d_i$, and the mean distance $\frac1m\sum_i d_i$. The number of defenders within 2 units and within 5 units of the shooter. The number of defenders goal-side of the shooter ($D_{i,x}>x$). The number of defenders inside the shooting triangle formed by $S$, $P_1$ and $P_2$, tested with the usual sign test for a point inside a triangle.
+
+\textbf{Defender density.} A single pressure score where close defenders count much more than far ones:
+\begin{equation}
+\rho=\sum_{i=1}^{m}\exp\!\left(-\frac{d_i^2}{2\sigma^2}\right),\qquad \sigma=3.
+\end{equation}
+A defender right next to the shooter adds almost 1, a defender 6 units away adds about 0.14, and one 10 units away adds almost nothing.
+
+\textbf{Blocked parts of the goal.} These are the features that use the freeze-frame most fully (Figure~\ref{fig:concepts}b). Each player is treated as a disc, radius $r=0.5$ for a defender and $r=1.0$ for the goalkeeper (chosen before seeing any results and never tuned). Seen from the shooter, a disc at distance $D$ and bearing $\varphi$ hides the range of angles
+\begin{equation}
+I=\left[\varphi-\arcsin\frac{r}{D},\ \varphi+\arcsin\frac{r}{D}\right].
+\end{equation}
+Let $W$ be the range of angles covered by the goal mouth. The defenders' intervals are merged (so two defenders hiding the same part of the goal are not counted twice) and intersected with $W$:
+\begin{align}
+\text{lane\_obstruction}&=\frac{\left|\bigcup_i I_i \cap W\right|}{|W|},\\
+\text{gk\_coverage}&=\frac{|I_K\cap W|}{|W|},\\
+\text{open\_goal\_fraction}&=1-\frac{\left|(\bigcup_i I_i\cup I_K)\cap W\right|}{|W|}.
+\end{align}
+So lane obstruction is the share of the goal hidden by defenders, goalkeeper coverage the share hidden by the keeper, and the open-goal fraction the share of the goal that is still visible. Players level with or behind the shooter cannot block and are ignored. Figure~\ref{fig:geom} shows the construction on a real shot.
+
+\textbf{Counts and indicators.} The number of visible defenders and of visible teammates, plus two missing-value flags, \texttt{ff\_available} and \texttt{gk\_visible} (Section~\ref{sec:missing}).
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_geometry_concepts.png}
+\Description{Three diagrams showing how distance, angle, blocked angle and goalkeeper features are measured.}
+\caption{How the geometric features are calculated. (a) Distance $d$ and goal-mouth angle $\theta$. (b) A defender, drawn as a disc, hides part of the goal-mouth angle; the hidden share is the lane obstruction. (c) The goalkeeper features: offset from the shot line, distance off the goal line and distance to the shooter.}\label{fig:concepts}
+\end{figure*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\linewidth]{../figures/fig_geometry_example.png}
+\Description{A real shot drawn on the pitch with the goal-mouth triangle and player discs.}
+\caption{The geometry on one real training shot: the goal-mouth triangle (shaded) and the discs used for blocking.}\label{fig:geom}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.9\textwidth]{../figures/fig_feature_effects.png}
+\Description{Six panels of observed goal rate against feature values with shot counts.}
+\caption{Observed goal rate (red, with 95\% intervals) against six features on the training shots; grey bars show how many shots fall in each bin. Goals become much rarer with distance and with a closer goalkeeper, rarer as defenders hide more of the goal, and much more likely when most of the goal is open.}\label{fig:effects}
+\end{figure*}
+
+Figure~\ref{fig:effects} shows that these features carry real signal before any model is fitted. The goal rate falls from about 17\% when no defender is in the way to about 4\% when defenders hide most of the goal, and it jumps to about 50--57\% when more than 80\% of the goal is open. The goalkeeper coverage curve is not monotone: very low coverage mostly means the keeper has been taken out of the play, while among normal positions more coverage goes with closer, better chances.
+
+\subsection{Passing features (5)}
+StatsBomb links a shot to the pass that set it up (its \emph{key pass}). From that pass I take whether it exists (\texttt{follows\_pass}), its length, its height (ground, low or high), and whether it was a through ball or a cross. If there is no key pass, the length is missing and the height is ``None''.
+
+\subsection{Rebound features (2)}
+Walking backwards through the events of the same possession, I look for the previous shot by the same team. Its outcome (for example saved, blocked or post) becomes \texttt{prev\_shot\_outcome}, with ``None'' if there was no earlier shot, which doubles as the rebound flag. The time since that shot in seconds is \texttt{time\_since\_prev\_shot}, capped at 30 seconds, with 30 also used when there is no earlier shot.
+
+\subsection{Match context (3)}
+The match minute, the period (1 and 2 for the halves, 3 and 4 for extra time) and the possession duration
+\begin{equation}
+\text{possession\_duration}=t_{\text{shot}}-t_{\text{first event of the possession}},
+\end{equation}
+using the event timestamps, which restart at zero in every period.
+
+\subsection{Leakage checks}
+Two features needed particular care. \emph{Possession duration} is measured from the first event of the possession up to the shot, never over the whole possession. In StatsBomb data a goal ends the possession while a blocked or saved shot often does not, so the duration of the full possession partly encodes the outcome. The code only uses events at or before the shot, and a unit test checks that adding events after the shot leaves the value unchanged. The \emph{rebound} features look only backwards in the same possession.
+
+No team or player identity, score, shot end location, deflection flag, goal-assist flag or StatsBomb xG is used as an input. StatsBomb xG is kept only as a benchmark.
+
+\subsection{Missing values}\label{sec:missing}
+No shot is dropped for missing positional data. Two indicators, \texttt{ff\_available} (the shot has a freeze-frame) and \texttt{gk\_visible} (the opposing goalkeeper is in it), tell the models when the freeze-frame features are missing. Missing numeric values are then filled with the training median and missing categories with a constant. In practice \texttt{ff\_available} is always 1 in these data, and the goalkeeper is missing for about 0.1\% of shots, but the indicators keep the pipeline correct for data where frames are missing.
+
+\section{Models and Experiments}
+\subsection{Models}
+I compare two models on purpose, so that the comparison answers a clear question. \textbf{Logistic regression (LR)} uses standardised numeric features, one-hot categories (levels with fewer than 30 shots are pooled) and an $L_2$ penalty. \textbf{Gradient boosting (GB)} is scikit-learn's histogram gradient boosting \cite{pedregosa2011,friedman2001,ke2017} with native categorical splits.
+
+\subsection{Tuning}
+Hyper-parameters are tuned on development data only, using five folds that are stratified by outcome and \emph{grouped by match}, so the shots of one match are never split between training and validation. The same folds are used for every model and feature set. For LR the penalty $C$ is chosen from eight values between 0.003 and 100. For GB I sample 14 settings of depth, learning rate, number of trees, minimum leaf size and $L_2$ penalty, and keep the one with the lowest out-of-fold log loss. The chosen settings are in Table~\ref{tab:params}; the distance-and-angle reference uses LR with $C=1$. Each final model is then refitted on all development shots.
+
+\begin{table}[t]
+\caption{Selected hyper-parameters (chosen by match-grouped five-fold cross-validated log loss on development data only).}\label{tab:params}
+{\footnotesize
+\fittab{tables/params.tex}
+}
+\end{table}
+
+\subsection{Feature sets}
+Four nested feature sets show what each group adds: \textbf{A} basic (13 features), \textbf{B} adds the freeze-frame (31), \textbf{C} adds passing (36) and \textbf{D} adds rebound and match context (41). Because the order is cumulative, the gain of a group depends on what came before it. So I also run \textbf{leave-one-group-out} models: all 41 features minus one group, refitted with the experiment-D settings.
+
+\subsection{Reference models}
+Two simple references show what the numbers mean. The \emph{base-rate model} gives every shot the development goal rate (9.5\%). The \emph{distance-and-angle model} is a logistic regression on those two features only. StatsBomb's xG is the third reference. It is a closed commercial model, and its training data are unknown and may include the test tournaments, so it is a benchmark and not a like-for-like comparison.
+
+\section{Calibration Method}
+A model is calibrated if, among shots it rates at 10\%, about 10\% go in. I summarise calibration in four ways \cite{vancalster2019}. The \emph{calibration intercept} $a$ in $\operatorname{logit}P(y{=}1)=a+\operatorname{logit}(p)$ is negative when predictions are too high on average. The \emph{calibration slope} $b$ in $\operatorname{logit}P(y{=}1)=a+b\,\operatorname{logit}(p)$ is below 1 when predictions are too extreme. \emph{Goals over total xG} is the simplest check of all, and the one an analyst summing xG over a tournament actually cares about. \emph{Reliability diagrams} use fixed bins (0, .02, .05, .10, .15, .25, .40, .60, 1) and show the number of shots and goals in each bin, so sparse bins are visible.
+
+To test post-hoc calibration honestly, the calibrator must be fitted on data the model was not trained on. I keep one of the five match-grouped development folds aside as a calibration set (303 matches, 7{,}493 shots, 712 goals), fit the experiment-D model on the other four folds (1{,}214 matches), and fit two calibrators on the held-aside fold: \emph{Platt scaling} \cite{platt1999}, a logistic regression on the logit of the raw prediction, and \emph{isotonic regression} \cite{zadrozny2002}, a non-decreasing step function. Both are then applied unchanged to the test sets, and I compare each with the same model before calibration.
+
+\section{Evaluation and Uncertainty}
+The main metric is \emph{log loss}, $-\frac1n\sum_i[y_i\log p_i+(1-y_i)\log(1-p_i)]$, which punishes confident mistakes. I also report the \emph{Brier score} \cite{brier1950}, the mean squared error of the probabilities, and \emph{ROC-AUC}, the chance that a random goal gets a higher xG than a random miss. Lower is better for the first two.
+
+Goals are random and the test sets are small, so I attach a 95\% interval to every number with a match-level bootstrap \cite{efron1979}: whole matches are resampled with replacement 1{,}000 times (300 times for development data). For comparisons I use a \emph{paired} bootstrap. Both models are scored on the same resampled matches and the difference is taken within each resample, which gives much tighter intervals than comparing two separate intervals. A difference whose interval excludes zero is shown in bold in the tables. The feature set used for each model's ``final'' version was chosen by development cross-validation alone, which picked D for both, although C was within 0.0001.
+
+\subsection{Independence of the evaluation data}\label{sec:indep}
+The rule I follow is that no model or metric is ever scored against reference data derived from its own input data; published accuracies in soccer analytics are known to be inflated exactly when this is broken \cite{bischofberger2024}. In practice that means four things, all checked by the code (\texttt{results/independence\_checks.json}):
+\begin{itemize}
+\item \textbf{Disjoint data.} No match, shot event or competition-season appears in both the development data and any test set (0, 0 and 0 overlaps). The code stops with an error if one ever does.
+\item \textbf{Decisions on development data only.} Hyper-parameters, the choice of feature set and the calibration maps are all fitted on development matches. The test sets are scored once, at the end.
+\item \textbf{The target is the real outcome.} Every metric compares predictions with whether the shot actually became a goal, taken from the event outcome. No model output or derived quantity is ever used as ground truth.
+\item \textbf{StatsBomb xG is a competitor, not a reference.} It is scored against the same actual goals as my models and is never used as a target or a feature, so my models are not judged by agreement with another model.
+\end{itemize}
+The one analysis that changes the input data is the rounding check (Section~\ref{sec:rounding}). It is a sensitivity test of the frozen models, not an evaluation against data built from their own inputs, and it is still scored against actual goals.
+
+\section{Results}
+\subsection{What each feature group adds}
+Table~\ref{tab:main} gives the four feature sets for both models on the pooled men's test tournaments, with the reference models. Figure~\ref{fig:abl} shows the same numbers next to the development results. The pattern is the same in both places: one big step from A to B, a much smaller step from B to C, and nothing after that.
+
+\begin{table*}[t]
+\caption{Log loss, Brier score and ROC-AUC on the pooled men's test tournaments (5{,}870 shots, 533 goals), with 95\% match-level bootstrap intervals. ``Dev LL'' is the development cross-validated log loss.}\label{tab:main}
+{\small
+\fittab{tables/main.tex}
+}
+\end{table*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{../figures/fig_ablation.png}
+\Description{Log loss with intervals for feature sets A to D for both models.}
+\caption{Log loss by feature set with 95\% match-level bootstrap intervals. Lines show StatsBomb xG and the distance-and-angle model.}\label{fig:abl}
+\end{figure}
+
+Adding freeze-frame features lowers test log loss from 0.2576 to 0.2464 for LR and from 0.2553 to 0.2452 for GB. The paired differences (Table~\ref{tab:diffs}) are $-0.0112$ (interval $-0.0153$ to $-0.0067$) and $-0.0102$ ($-0.0142$ to $-0.0059$). In development the same step is $-0.0108$ and $-0.0109$. AUC rises by about 0.024 and the Brier score falls by about 0.0026. So the gain is real, it has almost the same size on new competitions as on the training leagues, and it does not depend on the model.
+
+Passing context helps a little on the test set ($-0.0014$ for LR, $-0.0013$ for GB, both intervals just below zero), which is small next to the freeze-frame step. Rebound and match context do not help. On the test tournaments they slightly \emph{raise} log loss ($+0.0007$ and $+0.0010$), and since development cross-validation preferred D over C by only 0.0001, experiment C would be an equally good choice.
+
+For scale, the distance-and-angle model takes log loss from 0.3045 (constant rate) to 0.2769, about half of the total improvement, and the full models remove a further 0.031 or so. The freeze-frame step is roughly a third of that last part.
+
+\begin{table*}[t]
+\caption{Paired differences on the pooled men's test tournaments (first minus second; negative log loss and Brier, or positive AUC, favour the first). Bold: interval excludes zero.}\label{tab:diffs}
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fittab{tables/diffs.tex}
+}
+\end{table*}
+
+\subsection{Leave-one-group-out}
+Removing one group at a time from the full model (Table~\ref{tab:logo}, Figure~\ref{fig:logo}) tells the same story without depending on the order in which groups were added. Taking out the freeze-frame costs the most: test log loss rises by 0.0105 for LR and 0.0086 for GB. Removing the basic group costs only about half as much (0.0051 and 0.0042). That surprised me at first, but it makes sense: the freeze-frame features include the shooter-to-goalkeeper distance and the goal-mouth obstruction, which carry much of the distance and angle information, while the basic group is the only place for body part, technique and shot type. Passing is small but detectable on the test set (about 0.001). Removing rebound or match context changes nothing, and the intervals sit on zero.
+
+\begin{table*}[t]
+\caption{Rise in log loss when one group is removed from the full model (D minus group, minus D). Positive means the group helps.}\label{tab:logo}
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\fittab{tables/logo.tex}
+}
+\end{table*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{../figures/fig_logo.png}
+\Description{Bar chart of the rise in log loss when each feature group is removed.}
+\caption{Leave-one-group-out: rise in log loss with 95\% intervals.}\label{fig:logo}
+\end{figure}
+
+\subsection{Gradient boosting, logistic regression and StatsBomb}
+GB is ahead of LR by a tiny amount in every feature set, but the paired intervals all include zero (for D, $-0.0009$, $-0.0041$ to $0.0022$). The one place where GB shows a reliable edge is development feature set A ($-0.0010$), where the basic features have some non-linear structure for the trees to pick up. Once the freeze-frame geometry is in, a linear model on well-designed features does just as well.
+
+Against StatsBomb's xG, the GB model scores 0.2448 against 0.2461 (difference $-0.0013$, interval $-0.0048$ to $0.0023$) and the LR model 0.2457 ($-0.0004$, $-0.0037$ to $0.0027$). The AUC and Brier differences are similarly inside their intervals (Table~\ref{tab:diffs}). The honest conclusion is that the open model is \emph{comparable} to StatsBomb's on these tournaments. That is a useful result for an open model built only from free data, though as noted above StatsBomb's model may have seen these matches during training. Figure~\ref{fig:diffs} summarises the main comparisons, and Figure~\ref{fig:roc} shows the ROC curves: the full models and StatsBomb's xG are almost on top of each other, clearly above the basic-only and distance-and-angle models. The right panel shows that most non-goals get an xG below 0.1, while goals are spread much more widely.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.9\linewidth]{../figures/fig_differences.png}
+\Description{Forest plot of paired log-loss differences with intervals.}
+\caption{Paired log-loss differences on the pooled men's test set. Red: interval excludes zero.}\label{fig:diffs}
+\end{figure}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.85\textwidth]{../figures/fig_roc_hist.png}
+\Description{ROC curves for five models and histograms of predicted xG for goals and non-goals.}
+\caption{Left: ROC curves on the pooled men's test tournaments. Right: distribution of the GB D xG for shots that were and were not scored.}\label{fig:roc}
+\end{figure*}
+
+\subsection{What the freeze-frame changes for single shots}
+Figure~\ref{fig:examples} shows three real test shots. On the left, a shot from 21 units with defenders covering much of the goal gets a low xG from every model. In the middle, a close shot with the goalkeeper well placed gets about 0.25. On the right, a shot from about 9 units with the whole goal open and the keeper out of position gets 0.66 from the full model, but only 0.39 from the basic model, which cannot see that the goal is empty. These are the situations where the freeze-frame makes the difference.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig_xg_examples.png}
+\Description{Three real shots drawn on the pitch with their predicted xG values.}
+\caption{Three real shots from the test tournaments. Star: shooter; square: goalkeeper; brown: defenders; blue: teammates. The titles give the full model's xG, the basic-only model's xG and StatsBomb's value.}\label{fig:examples}
+\end{figure*}
+
+\subsection{Tournament by tournament}
+Table~\ref{tab:perset} and Figure~\ref{fig:perset} break the results down by competition. The freeze-frame gain is negative for both models in every one of the 13 evaluation sets. For the individual men's tournaments it ranges from about $-0.007$ to $-0.019$, and its interval excludes zero in 7 of the 10 model--tournament pairs. The ones that do not are the smaller samples (AFCON and Copa Am{\'e}rica for LR, Euro 2020 for GB), where the intervals are wide. Log loss itself varies far more between tournaments (0.228 for Euro 2024 to 0.262 for the World Cup 2022 with GB D) than between models, which is mostly about how many easy and hard chances each tournament happened to produce.
+
+Against StatsBomb, the GB model is better on AFCON ($-0.0113$, interval excludes zero), similar on the World Cup 2022, Copa Am{\'e}rica and Euro 2024, and slightly behind on Euro 2020 ($+0.0059$, interval just includes zero). There is no consistent winner.
+
+\begin{table*}[t]
+\caption{Results by evaluation set. Log loss for GB with basic features (A), GB with all features (D) and StatsBomb xG (SB); paired differences with 95\% match-bootstrap intervals (bold: excludes zero). $^\dagger$Older data version with whole-number coordinates.}\label{tab:perset}
+{\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\fittab{tables/per_set.tex}
+}
+\end{table*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.9\linewidth]{../figures/fig_ff_gain_by_set.png}
+\Description{Forest plot of the freeze-frame gain in every evaluation set.}
+\caption{Freeze-frame gain (B minus A) in every evaluation set.}\label{fig:perset}
+\end{figure}
+
+\subsection{Calibration}\label{sec:cal}
+Table~\ref{tab:cal} and Figure~\ref{fig:rel} show calibration on the pooled men's test set. The models trained on all development data are already in good shape: GB D predicts 542.6 goals against 533 scored (goals over xG 0.98, interval 0.91 to 1.05), with intercept $-0.024$ and slope 0.98. LR D is similar (0.99, slope 0.95), and so is StatsBomb's xG (0.99, slope 1.02). Table~\ref{tab:rel} gives the per-bin counts behind the reliability diagram: the observed rate is within the 95\% interval of the predicted rate in all eight bins, and only the top two bins (213 shots between them) suggest that the highest predictions are a little too high.
+
+\begin{table*}[t]
+\caption{Calibration on the pooled men's test set (533 goals). Platt and isotonic maps were fitted on a held-aside 20\% of development matches; ``80\% dev, raw'' is the same model before calibration.}\label{tab:cal}
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\fittab{tables/calibration.tex}
+}
+\end{table*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{../figures/fig_reliability.png}
+\Description{Reliability diagrams before and after calibration with shot counts per bin.}
+\caption{Reliability diagrams on the pooled men's test set with Wilson 95\% intervals. Bottom: number of shots in each bin (log scale).}\label{fig:rel}
+\end{figure}
+
+\begin{table}[t]
+\caption{Reliability bins for GB D (80\% development model, before calibration) on the pooled men's test set.}\label{tab:rel}
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fittab{tables/reliability.tex}
+}
+\end{table}
+
+Post-hoc calibration does not improve anything. The Platt map fitted on the held-aside development fold is close to the identity ($a=-0.067$, $b=0.955$ for GB). Applied to the test set it leaves log loss unchanged (difference 0.0000, interval $-0.0004$ to $0.0004$ for GB; $-0.0001$ for LR). It moves the slope from 0.97 to 1.02 but also pushes the average prediction slightly up, so goals over xG drops from 0.975 to 0.963. Isotonic regression is slightly worse ($+0.0016$ for GB and $+0.0030$ for LR), which is the usual cost of a step function fitted to a few hundred goals \cite{niculescu2005}. Both maps learn mostly that the development models were already calibrated on development data, and they cannot know what the scoring rate will be in a new competition.
+
+One more result from Table~\ref{tab:cal} is worth pointing out. Without freeze-frame features, GB A over-predicts the test tournaments by about 10\% (585.0 xG for 533 goals; goals over xG 0.91, interval 0.84 to 0.98, intercept $-0.12$), even though it is perfectly calibrated in development. With the freeze-frame, that drops to 2\%. Positional information therefore helps the probabilities transfer, not only the ranking of shots. In short, on unseen tournaments the freeze-frame features cut the calibration error in total xG from about 10\% to about 2\%, and the calibration intercept from $-0.12$ to $-0.02$.
+
+\subsection{Total xG versus goals by tournament}
+Table~\ref{tab:xg} and Figure~\ref{fig:xg} compare total xG with actual goals in each tournament. The pooled figure hides real swings. GB D over-predicts Euro 2024 (98 goals against 108.9 xG) and AFCON (98 against 107.0), and under-predicts the World Cup 2022 (152 against 140.6). None of these single-tournament intervals excludes 1, and StatsBomb's xG moves in the same direction every time (111.4, 101.2 and 137.9). This points to differences between the tournaments, such as finishing quality, goalkeeping, or simply luck, rather than a flaw particular to my model. A calibrator fitted on club data cannot follow these swings, and re-estimating the base rate for each new competition would be the natural fix.
+
+\begin{table*}[t]
+\caption{Total xG against actual goals in each evaluation set, with GB D calibration-in-the-large (goals/xG, match-bootstrap interval), intercept and slope.}\label{tab:xg}
+{\scriptsize
+\fittab{tables/total_xg.tex}
+}
+\end{table*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.9\linewidth]{../figures/fig_total_xg.png}
+\Description{Dot plot of actual goals divided by total xG per competition.}
+\caption{Actual goals divided by total xG (1 is perfect) with 95\% match-bootstrap intervals.}\label{fig:xg}
+\end{figure}
+
+\subsection{World Cup 2018 and coordinate precision}\label{sec:rounding}
+On the World Cup 2018 the freeze-frame gain is smaller than anywhere else and not significant ($-0.0070$ for GB and $-0.0042$ for LR, both intervals crossing zero), and both my models and StatsBomb's over-predict the tournament by 11--12\%. To see whether whole-number coordinates could explain the smaller gain, I took the main test tournaments, rounded every shot and freeze-frame coordinate to the nearest whole number, rebuilt the features and re-scored them with the frozen models (Table~\ref{tab:round}).
+
+\begin{table}[t]
+\caption{Effect of rounding coordinates to whole numbers on the main men's test set (frozen models). $\Delta p$ is the change in each shot's xG.}\label{tab:round}
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fittab{tables/rounding.tex}
+}
+\end{table}
+
+Rounding barely touches the basic models ($+0.0001$ and $+0.0004$ in log loss), but it raises the full models' log loss by about 0.0043, roughly 40\% of the freeze-frame gain, and changes about a fifth of shot probabilities by more than two percentage points. The fragile features are the angular ones. After rounding, \texttt{lane\_obstruction} and \texttt{open\_goal\_fraction} correlate only about 0.75 with their original values, while distance, angle and the goalkeeper's distance keep correlations above 0.997. A half-unit move of a defender standing a few yards from the shooter changes the blocked angle a lot. Rounding only the shot location or only the freeze-frame both hurt (GB: $+0.0021$ and $+0.0016$; LR: $+0.0011$ and $+0.0024$), so the problem is the relative position of shooter and blockers, not one of them.
+
+So part of the smaller gain on the 2018 World Cup is probably a data-precision effect rather than a generalisation failure. That is a practical warning for anyone applying a freeze-frame model to the older data version: either retrain on data of the same precision, or expect the freeze-frame features to be worth less.
+
+\subsection{Transfer to the ISL and to women's football}
+The \textbf{Indian Super League} is the clearest case of distribution shift in this study. The freeze-frame still helps ($-0.0086$ for GB, $-0.0133$ for LR) and the open model is at least as good as StatsBomb's (LR D minus StatsBomb $-0.0091$, interval excludes zero). But calibration breaks down. GB D predicts 271.3 goals against 315 scored (goals over xG 1.16, interval 1.05 to 1.29), with a slope of 0.82, and StatsBomb's xG has the same problem (1.16, slope 0.78). More goals were scored than the shot circumstances suggest, plausibly because of weaker goalkeeping and defending than in the 2015/16 European top flights. A model built on one football ecosystem should not be assumed to be calibrated in a very different one.
+
+The \textbf{women's tournaments} transfer much better than I expected. The freeze-frame gain is \emph{larger} than on the men's tournaments ($-0.0177$ for GB, $-0.0169$ for LR, pooled), and GB D beats StatsBomb's xG on the pooled women's set ($-0.0054$, interval $-0.0099$ to $-0.0012$). Calibration holds as a whole (goals over xG 1.03, slope 1.06), although the Women's Euro 2025 is under-predicted (95 goals against 80.7 xG, interval 1.01 to 1.36). As on the men's tournaments, the basic-only model transfers worse: GB A over-predicts the women's tournaments by about 15\% (498.6 xG for 433 goals). One reading is that shots in the women's game come from similar locations but under different goalkeeper and defender positions, which only the freeze-frame features can see. This is a transfer result for a men's model and not a substitute for a model trained on women's football.
+
+
+
+\subsection{Latency}\label{sec:latency}
+This paper makes no real-time claim, but xG is often needed live, so I measured how long a prediction takes and how quality changes with that time. \textbf{Hardware:} a MacBook Air with an Apple M4 chip and 16\,GB of RAM, using one CPU thread and no GPU, with Python 3.14. \textbf{Budget:} 100\,ms per shot, from receiving the raw shot event to returning its xG, as an example for live use.
+
+\textbf{Single shots.} I passed 600 different test shots through the full path one at a time (raw event, features, prediction) and recorded the percentiles. For LR D the latency was 4.5\,ms at the median (p50), 4.6\,ms at p95 and 4.6\,ms at p99; for GB D it was 6.3, 6.5 and 6.8\,ms (Figure~\ref{fig:latency}b). Even the 99th percentile is less than a tenth of the budget, and the spread between p50 and p99 is small. Most of the time is fixed Python and pandas overhead for handling one row (2.3\,ms for the features alone), not the model.
+
+\textbf{Quality as a curve.} In batches that overhead disappears, and the cost per shot is 0.051\,ms for LR D and 0.054\,ms for GB D (0.050\,ms of it is the feature computation). For GB D I refitted the model with 25, 50, 100, 200 and 400 trees instead of 600 and plotted test log loss against the batch cost per shot (Figure~\ref{fig:latency}a). Log loss falls quickly up to about 200 trees (0.2752 at 25 trees, 0.2475 at 200) and hardly changes after that (0.2448 at 600). LR D reaches the same quality (0.2457) at a lower cost than every GB D setting, even the one with 25 trees, so on this hardware the simple model is both as accurate and the fastest of the full models. The same measurements on a 2.3\,GHz cloud processor were about five times slower (p99 of 44\,ms for both models) but still well inside the budget.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.72\textwidth]{../figures/fig_latency.png}
+\Description{Left: test log loss against compute per shot for several models. Right: bar chart of p50, p95 and p99 single-shot latency against a 100 ms budget.}
+\caption{Latency on one CPU thread of an Apple M4 (16\,GB RAM). (a) Quality against latency: test log loss against compute per shot in a batch; the line is GB D refitted with 25 to 600 trees. (b) End-to-end latency for one shot (raw event to xG) at the 50th, 95th and 99th percentile over 600 test shots, against the 100\,ms example budget.}\label{fig:latency}
+\end{figure*}
+
+\section{Discussion}
+The research question has a clear answer. Knowing where the goalkeeper and defenders are at the moment of the shot is the single most useful addition to an xG model built from open data. The gain is about the same on unseen men's tournaments as on the leagues the model was built on, it appears in every evaluation set including the ISL and women's football, and it holds up when tested by removing the group rather than adding it. It also helps the probabilities transfer: without positional information the model over-predicts unseen tournaments by about 10\%, and with it by about 2\%.
+
+Beyond that, most of the extra machinery is not worth much. Passing context helps a little, rebound and match context do not help, and gradient boosting does not beat logistic regression once good geometric features are in place. This fits a picture in which the signal in a shot is mostly simple, and the work lies in describing the shot well rather than in a more flexible model.
+
+Calibration is the area where the results are most useful in practice. The models are well calibrated on the pooled men's tournaments without any post-hoc step, and the calibrators fitted on held-aside development matches change nothing. What remains is variation between competitions, which StatsBomb's model shares. For an analyst this means that summed xG over a whole tournament can be off by 10\% or more in either direction, and that the ISL-style shift, where everyone scores more than the model expects, is a bigger risk than miscalibration within the leagues the model knows.
+
+\section{Limitations}
+\textbf{Time and competition are confounded.} All development shots are from 2015/16 and the test tournaments are five to eight years later, so a change in performance could come from either source. Per-tournament results help, but the split cannot separate the two. Adding more recent club data would require complete seasons, which the open data do not currently have outside the single-team seasons excluded here.
+
+\textbf{Small test samples.} The men's test set has 533 goals and single tournaments have 63 to 152. Differences between reasonable models are inside the intervals almost everywhere, and per-tournament calibration estimates are wide. The bootstrap resamples matches but not teams or players, and no correction is made for the many comparisons reported. Single borderline results, such as the small passing gain, should be read with that in mind.
+
+\textbf{Freeze-frame content.} Only players visible in the broadcast frame are recorded, so defender counts are lower bounds, and tags such as under-pressure come from human annotators. The disc radii and density bandwidth were fixed in advance and not validated against tracking data, and as Section~\ref{sec:rounding} shows, the obstruction features are sensitive to coordinate precision.
+
+\textbf{Tuning.} The search is small. Several selected GB settings sit at the edge of the grid (depth 3, learning rate 0.02, 600 trees), and LR for set A chose the largest $C$. The leave-one-group-out models reuse the experiment-D settings instead of being re-tuned. Better settings may exist, though the top configurations in each search differ by very little.
+
+\textbf{Latency.} Timings come from one laptop and will differ on other hardware (Section~\ref{sec:latency}).
+
+\textbf{Scope.} Penalties are handled only with a constant rate, free kicks and corners share the main model, and shooter or goalkeeper skill is not modelled.
+
+
+
+\section{Conclusion}
+An open xG model built from StatsBomb's free data, with features computed from the shot freeze-frame, is about as accurate as StatsBomb's own xG on five unseen men's international tournaments and is well calibrated on them without any post-hoc correction. The freeze-frame provides the one large, reliable improvement, and it shows up in every competition tested. A simple logistic regression does as well as gradient boosting. The main cautions are that the obstruction features lose value when coordinates are rounded, and that calibration does not carry over automatically to a very different competition such as the ISL.
+
+\section*{Reproducibility}
+The code, the list of matches in every split, all result tables and the figures are in the public repository at \url{\githuburl}. Running \texttt{python xg\_model.py} downloads the data from StatsBomb's repository and rebuilds every number, and \texttt{python make\_tables.py} regenerates the tables in this paper from the result files. The random seed is 42. The StatsBomb data are not redistributed.
+
+\section*{Data Attribution}
+This work uses StatsBomb Open Data \cite{statsbomb_open}. The data remain the property of StatsBomb (Hudl) and are used for non-commercial research under its licence and attribution terms.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

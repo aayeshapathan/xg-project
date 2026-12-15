@@ -1,0 +1,116 @@
+match_id,competition_id,season_id,competition_name,season_name,match_date,home_team,away_team,data_version,competition_label
+3813314,1238,108,Indian Super league,2021/2022,2021-11-19,Mohun Bagan Super Giant,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3813297,1238,108,Indian Super league,2021/2022,2021-11-20,Bengaluru,NorthEast United,1.1.0,Indian Super league 2021/2022
+3813298,1238,108,Indian Super league,2021/2022,2021-11-21,East Bengal,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3813270,1238,108,Indian Super league,2021/2022,2021-11-22,Mumbai City,Goa,1.1.0,Indian Super league 2021/2022
+3813309,1238,108,Indian Super league,2021/2022,2021-11-23,SC Delhi,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3813289,1238,108,Indian Super league,2021/2022,2021-11-24,Odisha,Bengaluru,1.1.0,Indian Super league 2021/2022
+3813296,1238,108,Indian Super league,2021/2022,2021-11-25,NorthEast United,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3813315,1238,108,Indian Super league,2021/2022,2021-11-26,Goa,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3813277,1238,108,Indian Super league,2021/2022,2021-11-27,Mumbai City,SC Delhi,1.1.0,Indian Super league 2021/2022
+3813291,1238,108,Indian Super league,2021/2022,2021-11-27,East Bengal,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3813292,1238,108,Indian Super league,2021/2022,2021-11-28,Bengaluru,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3813294,1238,108,Indian Super league,2021/2022,2021-11-29,NorthEast United,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3813317,1238,108,Indian Super league,2021/2022,2021-11-30,Odisha,East Bengal,1.1.0,Indian Super league 2021/2022
+3813312,1238,108,Indian Super league,2021/2022,2021-12-01,Mohun Bagan Super Giant,Mumbai City,1.1.0,Indian Super league 2021/2022
+3813288,1238,108,Indian Super league,2021/2022,2021-12-02,Jamshedpur,SC Delhi,1.1.0,Indian Super league 2021/2022
+3813280,1238,108,Indian Super league,2021/2022,2021-12-03,Chennaiyin,East Bengal,1.1.0,Indian Super league 2021/2022
+3813274,1238,108,Indian Super league,2021/2022,2021-12-04,Bengaluru,Mumbai City,1.1.0,Indian Super league 2021/2022
+3813316,1238,108,Indian Super league,2021/2022,2021-12-04,NorthEast United,Goa,1.1.0,Indian Super league 2021/2022
+3813300,1238,108,Indian Super league,2021/2022,2021-12-05,Kerala Blasters,Odisha,1.1.0,Indian Super league 2021/2022
+3813268,1238,108,Indian Super league,2021/2022,2021-12-06,Jamshedpur,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3813267,1238,108,Indian Super league,2021/2022,2021-12-07,East Bengal,Goa,1.1.0,Indian Super league 2021/2022
+3813299,1238,108,Indian Super league,2021/2022,2021-12-08,SC Delhi,Bengaluru,1.1.0,Indian Super league 2021/2022
+3813284,1238,108,Indian Super league,2021/2022,2021-12-09,Mumbai City,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3813301,1238,108,Indian Super league,2021/2022,2021-12-10,Odisha,NorthEast United,1.1.0,Indian Super league 2021/2022
+3813281,1238,108,Indian Super league,2021/2022,2021-12-11,Mohun Bagan Super Giant,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3813285,1238,108,Indian Super league,2021/2022,2021-12-11,Goa,Bengaluru,1.1.0,Indian Super league 2021/2022
+3813310,1238,108,Indian Super league,2021/2022,2021-12-12,East Bengal,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3813290,1238,108,Indian Super league,2021/2022,2021-12-13,SC Delhi,NorthEast United,1.1.0,Indian Super league 2021/2022
+3813269,1238,108,Indian Super league,2021/2022,2021-12-14,Odisha,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3813286,1238,108,Indian Super league,2021/2022,2021-12-15,Mumbai City,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3813287,1238,108,Indian Super league,2021/2022,2021-12-16,Bengaluru,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3813276,1238,108,Indian Super league,2021/2022,2021-12-17,NorthEast United,East Bengal,1.1.0,Indian Super league 2021/2022
+3813272,1238,108,Indian Super league,2021/2022,2021-12-18,Goa,SC Delhi,1.1.0,Indian Super league 2021/2022
+3813279,1238,108,Indian Super league,2021/2022,2021-12-18,Chennaiyin,Odisha,1.1.0,Indian Super league 2021/2022
+3813282,1238,108,Indian Super league,2021/2022,2021-12-19,Mumbai City,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3813307,1238,108,Indian Super league,2021/2022,2021-12-20,Jamshedpur,Bengaluru,1.1.0,Indian Super league 2021/2022
+3813306,1238,108,Indian Super league,2021/2022,2021-12-21,NorthEast United,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3813278,1238,108,Indian Super league,2021/2022,2021-12-22,Chennaiyin,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3813304,1238,108,Indian Super league,2021/2022,2021-12-23,SC Delhi,East Bengal,1.1.0,Indian Super league 2021/2022
+3813308,1238,108,Indian Super league,2021/2022,2021-12-24,Odisha,Goa,1.1.0,Indian Super league 2021/2022
+3813275,1238,108,Indian Super league,2021/2022,2021-12-26,Kerala Blasters,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3813318,1238,108,Indian Super league,2021/2022,2021-12-27,NorthEast United,Mumbai City,1.1.0,Indian Super league 2021/2022
+3813295,1238,108,Indian Super league,2021/2022,2021-12-28,SC Delhi,Odisha,1.1.0,Indian Super league 2021/2022
+3813303,1238,108,Indian Super league,2021/2022,2021-12-29,Mohun Bagan Super Giant,Goa,1.1.0,Indian Super league 2021/2022
+3813283,1238,108,Indian Super league,2021/2022,2021-12-30,Chennaiyin,Bengaluru,1.1.0,Indian Super league 2021/2022
+3813271,1238,108,Indian Super league,2021/2022,2022-01-02,Kerala Blasters,Goa,1.1.0,Indian Super league 2021/2022
+3813311,1238,108,Indian Super league,2021/2022,2022-01-02,Jamshedpur,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3813273,1238,108,Indian Super league,2021/2022,2022-01-03,Odisha,Mumbai City,1.1.0,Indian Super league 2021/2022
+3813293,1238,108,Indian Super league,2021/2022,2022-01-04,Bengaluru,East Bengal,1.1.0,Indian Super league 2021/2022
+3813264,1238,108,Indian Super league,2021/2022,2022-01-05,Mohun Bagan Super Giant,SC Delhi,1.1.0,Indian Super league 2021/2022
+3813302,1238,108,Indian Super league,2021/2022,2022-01-06,Jamshedpur,NorthEast United,1.1.0,Indian Super league 2021/2022
+3813265,1238,108,Indian Super league,2021/2022,2022-01-07,East Bengal,Mumbai City,1.1.0,Indian Super league 2021/2022
+3813266,1238,108,Indian Super league,2021/2022,2022-01-08,Goa,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3813305,1238,108,Indian Super league,2021/2022,2022-01-09,Kerala Blasters,SC Delhi,1.1.0,Indian Super league 2021/2022
+3817849,1238,108,Indian Super league,2021/2022,2022-01-10,Mumbai City,Bengaluru,1.1.0,Indian Super league 2021/2022
+3817850,1238,108,Indian Super league,2021/2022,2022-01-11,Jamshedpur,East Bengal,1.1.0,Indian Super league 2021/2022
+3817851,1238,108,Indian Super league,2021/2022,2022-01-12,Odisha,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3817879,1238,108,Indian Super league,2021/2022,2022-01-13,Chennaiyin,SC Delhi,1.1.0,Indian Super league 2021/2022
+3817890,1238,108,Indian Super league,2021/2022,2022-01-14,Goa,NorthEast United,1.1.0,Indian Super league 2021/2022
+3817865,1238,108,Indian Super league,2021/2022,2022-01-18,NorthEast United,Odisha,1.1.0,Indian Super league 2021/2022
+3817853,1238,108,Indian Super league,2021/2022,2022-01-19,Goa,East Bengal,1.1.0,Indian Super league 2021/2022
+3817876,1238,108,Indian Super league,2021/2022,2022-01-22,Chennaiyin,NorthEast United,1.1.0,Indian Super league 2021/2022
+3813313,1238,108,Indian Super league,2021/2022,2022-01-23,Mohun Bagan Super Giant,Odisha,1.1.0,Indian Super league 2021/2022
+3817874,1238,108,Indian Super league,2021/2022,2022-01-23,Bengaluru,Goa,1.1.0,Indian Super league 2021/2022
+3817878,1238,108,Indian Super league,2021/2022,2022-01-24,East Bengal,SC Delhi,1.1.0,Indian Super league 2021/2022
+3817867,1238,108,Indian Super league,2021/2022,2022-01-25,Mumbai City,NorthEast United,1.1.0,Indian Super league 2021/2022
+3817868,1238,108,Indian Super league,2021/2022,2022-01-26,Bengaluru,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3817860,1238,108,Indian Super league,2021/2022,2022-01-27,Odisha,SC Delhi,1.1.0,Indian Super league 2021/2022
+3817875,1238,108,Indian Super league,2021/2022,2022-01-28,Jamshedpur,Goa,1.1.0,Indian Super league 2021/2022
+3817888,1238,108,Indian Super league,2021/2022,2022-01-29,Mohun Bagan Super Giant,East Bengal,1.1.0,Indian Super league 2021/2022
+3817861,1238,108,Indian Super league,2021/2022,2022-01-30,Kerala Blasters,Bengaluru,1.1.0,Indian Super league 2021/2022
+3817871,1238,108,Indian Super league,2021/2022,2022-01-31,NorthEast United,SC Delhi,1.1.0,Indian Super league 2021/2022
+3817894,1238,108,Indian Super league,2021/2022,2022-02-01,Goa,Odisha,1.1.0,Indian Super league 2021/2022
+3817882,1238,108,Indian Super league,2021/2022,2022-02-02,East Bengal,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3817864,1238,108,Indian Super league,2021/2022,2022-02-03,Mumbai City,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3817886,1238,108,Indian Super league,2021/2022,2022-02-04,Kerala Blasters,NorthEast United,1.1.0,Indian Super league 2021/2022
+3817883,1238,108,Indian Super league,2021/2022,2022-02-05,Bengaluru,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3817852,1238,108,Indian Super league,2021/2022,2022-02-06,Chennaiyin,Mumbai City,1.1.0,Indian Super league 2021/2022
+3817896,1238,108,Indian Super league,2021/2022,2022-02-07,East Bengal,Odisha,1.1.0,Indian Super league 2021/2022
+3817884,1238,108,Indian Super league,2021/2022,2022-02-08,SC Delhi,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3817895,1238,108,Indian Super league,2021/2022,2022-02-09,Chennaiyin,Goa,1.1.0,Indian Super league 2021/2022
+3817881,1238,108,Indian Super league,2021/2022,2022-02-10,Jamshedpur,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3817869,1238,108,Indian Super league,2021/2022,2022-02-11,Bengaluru,SC Delhi,1.1.0,Indian Super league 2021/2022
+3817873,1238,108,Indian Super league,2021/2022,2022-02-12,Mohun Bagan Super Giant,NorthEast United,1.1.0,Indian Super league 2021/2022
+3817862,1238,108,Indian Super league,2021/2022,2022-02-13,Mumbai City,Odisha,1.1.0,Indian Super league 2021/2022
+3817902,1238,108,Indian Super league,2021/2022,2022-02-14,Kerala Blasters,East Bengal,1.1.0,Indian Super league 2021/2022
+3817848,1238,108,Indian Super league,2021/2022,2022-02-15,Goa,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3817880,1238,108,Indian Super league,2021/2022,2022-02-16,Odisha,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3817901,1238,108,Indian Super league,2021/2022,2022-02-17,Jamshedpur,Mumbai City,1.1.0,Indian Super league 2021/2022
+3817877,1238,108,Indian Super league,2021/2022,2022-02-18,NorthEast United,Bengaluru,1.1.0,Indian Super league 2021/2022
+3817855,1238,108,Indian Super league,2021/2022,2022-02-19,Kerala Blasters,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3817863,1238,108,Indian Super league,2021/2022,2022-02-19,SC Delhi,Goa,1.1.0,Indian Super league 2021/2022
+3817900,1238,108,Indian Super league,2021/2022,2022-02-20,Chennaiyin,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3817872,1238,108,Indian Super league,2021/2022,2022-02-21,Bengaluru,Odisha,1.1.0,Indian Super league 2021/2022
+3817885,1238,108,Indian Super league,2021/2022,2022-02-22,Mumbai City,East Bengal,1.1.0,Indian Super league 2021/2022
+3817897,1238,108,Indian Super league,2021/2022,2022-02-23,SC Delhi,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3817892,1238,108,Indian Super league,2021/2022,2022-02-24,Odisha,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3817859,1238,108,Indian Super league,2021/2022,2022-02-25,NorthEast United,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3817858,1238,108,Indian Super league,2021/2022,2022-02-26,Kerala Blasters,Chennaiyin,1.1.0,Indian Super league 2021/2022
+3817898,1238,108,Indian Super league,2021/2022,2022-02-26,Goa,Mumbai City,1.1.0,Indian Super league 2021/2022
+3817854,1238,108,Indian Super league,2021/2022,2022-02-27,Mohun Bagan Super Giant,Bengaluru,1.1.0,Indian Super league 2021/2022
+3817893,1238,108,Indian Super league,2021/2022,2022-02-28,East Bengal,NorthEast United,1.1.0,Indian Super league 2021/2022
+3817857,1238,108,Indian Super league,2021/2022,2022-03-01,SC Delhi,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3817866,1238,108,Indian Super league,2021/2022,2022-03-02,Kerala Blasters,Mumbai City,1.1.0,Indian Super league 2021/2022
+3817889,1238,108,Indian Super league,2021/2022,2022-03-03,Chennaiyin,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3817899,1238,108,Indian Super league,2021/2022,2022-03-04,Jamshedpur,Odisha,1.1.0,Indian Super league 2021/2022
+3817887,1238,108,Indian Super league,2021/2022,2022-03-05,SC Delhi,Mumbai City,1.1.0,Indian Super league 2021/2022
+3817891,1238,108,Indian Super league,2021/2022,2022-03-05,East Bengal,Bengaluru,1.1.0,Indian Super league 2021/2022
+3817870,1238,108,Indian Super league,2021/2022,2022-03-06,Goa,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3817856,1238,108,Indian Super league,2021/2022,2022-03-07,Mohun Bagan Super Giant,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3827337,1238,108,Indian Super league,2021/2022,2022-03-11,Jamshedpur,Kerala Blasters,1.1.0,Indian Super league 2021/2022
+3827338,1238,108,Indian Super league,2021/2022,2022-03-12,SC Delhi,Mohun Bagan Super Giant,1.1.0,Indian Super league 2021/2022
+3827335,1238,108,Indian Super league,2021/2022,2022-03-15,Kerala Blasters,Jamshedpur,1.1.0,Indian Super league 2021/2022
+3827336,1238,108,Indian Super league,2021/2022,2022-03-16,Mohun Bagan Super Giant,SC Delhi,1.1.0,Indian Super league 2021/2022
+3827767,1238,108,Indian Super league,2021/2022,2022-03-20,SC Delhi,Kerala Blasters,1.1.0,Indian Super league 2021/2022

@@ -1,0 +1,70 @@
+{
+  "validation": {
+    "checks": {
+      "no_duplicate_events": true,
+      "target_is_0_or_1": true,
+      "shots_inside_pitch": true,
+      "median_shot_x_above_90": true,
+      "no_forbidden_columns_used": true,
+      "possession_duration_not_negative": true,
+      "lane_obstruction_in_0_1": true,
+      "gk_coverage_in_0_1": true,
+      "open_goal_fraction_in_0_1": true
+    },
+    "mirrored_shots": 3,
+    "goalkeeper_visible_rate_dev": 0.9991463707418572,
+    "freeze_frame_available_rate_dev": 1.0,
+    "freeze_frame_available_rate_all": 1.0
+  },
+  "best_params": {
+    "lr_A": {
+      "C": 100.0
+    },
+    "lr_B": {
+      "C": 0.3
+    },
+    "lr_C": {
+      "C": 1.0
+    },
+    "lr_D": {
+      "C": 0.3
+    },
+    "gb_A": {
+      "min_samples_leaf": 40,
+      "max_iter": 600,
+      "max_depth": 3,
+      "learning_rate": 0.02,
+      "l2_regularization": 5.0
+    },
+    "gb_B": {
+      "min_samples_leaf": 40,
+      "max_iter": 400,
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "l2_regularization": 1.0
+    },
+    "gb_C": {
+      "min_samples_leaf": 40,
+      "max_iter": 400,
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "l2_regularization": 1.0
+    },
+    "gb_D": {
+      "min_samples_leaf": 10,
+      "max_iter": 600,
+      "max_depth": 3,
+      "learning_rate": 0.02,
+      "l2_regularization": 0.0
+    },
+    "lr_da": {
+      "C": 1.0
+    }
+  },
+  "selection_by_dev_cv": {
+    "lr": "D",
+    "gb": "D"
+  },
+  "hardware": "Apple M4, 16 GB RAM, macOS, Python 3.14, one thread, no GPU (measured on the author's MacBook Air)",
+  "sklearn_version": "1.9.1"
+}

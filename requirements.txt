@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+requests
+joblib
+pyarrow
+pytest
+threadpoolctl

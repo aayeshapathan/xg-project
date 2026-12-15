@@ -1,0 +1,179 @@
+match_id,competition_id,season_id,competition_name,season_name,match_date,home_team,away_team,data_version,competition_label
+3835319,53,106,UEFA Women's Euro,2022,2022-07-06,England Women's,Austria Women's,1.1.0,UEFA Women's Euro 2022
+3835320,53,106,UEFA Women's Euro,2022,2022-07-07,Norway Women's,Northern Ireland W,1.1.0,UEFA Women's Euro 2022
+3835321,53,106,UEFA Women's Euro,2022,2022-07-08,Spain Women's,WNT Finland,1.1.0,UEFA Women's Euro 2022
+3835322,53,106,UEFA Women's Euro,2022,2022-07-08,Germany Women's,Denmark Women's,1.1.0,UEFA Women's Euro 2022
+3835323,53,106,UEFA Women's Euro,2022,2022-07-09,Portugal Women's,Switzerland Women's,1.1.0,UEFA Women's Euro 2022
+3835324,53,106,UEFA Women's Euro,2022,2022-07-09,Netherlands Women's,Sweden Women's,1.1.0,UEFA Women's Euro 2022
+3835325,53,106,UEFA Women's Euro,2022,2022-07-10,France Women's,Italy Women's,1.1.0,UEFA Women's Euro 2022
+3835326,53,106,UEFA Women's Euro,2022,2022-07-10,Belgium Women's,Iceland Women's,1.1.0,UEFA Women's Euro 2022
+3835327,53,106,UEFA Women's Euro,2022,2022-07-11,England Women's,Norway Women's,1.1.0,UEFA Women's Euro 2022
+3835328,53,106,UEFA Women's Euro,2022,2022-07-11,Austria Women's,Northern Ireland W,1.1.0,UEFA Women's Euro 2022
+3835329,53,106,UEFA Women's Euro,2022,2022-07-12,Denmark Women's,WNT Finland,1.1.0,UEFA Women's Euro 2022
+3835330,53,106,UEFA Women's Euro,2022,2022-07-12,Germany Women's,Spain Women's,1.1.0,UEFA Women's Euro 2022
+3835331,53,106,UEFA Women's Euro,2022,2022-07-13,Sweden Women's,Switzerland Women's,1.1.0,UEFA Women's Euro 2022
+3835332,53,106,UEFA Women's Euro,2022,2022-07-13,Netherlands Women's,Portugal Women's,1.1.0,UEFA Women's Euro 2022
+3835333,53,106,UEFA Women's Euro,2022,2022-07-14,France Women's,Belgium Women's,1.1.0,UEFA Women's Euro 2022
+3835334,53,106,UEFA Women's Euro,2022,2022-07-14,Italy Women's,Iceland Women's,1.1.0,UEFA Women's Euro 2022
+3835335,53,106,UEFA Women's Euro,2022,2022-07-15,Northern Ireland W,England Women's,1.1.0,UEFA Women's Euro 2022
+3835336,53,106,UEFA Women's Euro,2022,2022-07-15,Austria Women's,Norway Women's,1.1.0,UEFA Women's Euro 2022
+3835337,53,106,UEFA Women's Euro,2022,2022-07-16,Denmark Women's,Spain Women's,1.1.0,UEFA Women's Euro 2022
+3835338,53,106,UEFA Women's Euro,2022,2022-07-16,WNT Finland,Germany Women's,1.1.0,UEFA Women's Euro 2022
+3835339,53,106,UEFA Women's Euro,2022,2022-07-17,Switzerland Women's,Netherlands Women's,1.1.0,UEFA Women's Euro 2022
+3835340,53,106,UEFA Women's Euro,2022,2022-07-17,Sweden Women's,Portugal Women's,1.1.0,UEFA Women's Euro 2022
+3835341,53,106,UEFA Women's Euro,2022,2022-07-18,Italy Women's,Belgium Women's,1.1.0,UEFA Women's Euro 2022
+3835342,53,106,UEFA Women's Euro,2022,2022-07-18,Iceland Women's,France Women's,1.1.0,UEFA Women's Euro 2022
+3844384,53,106,UEFA Women's Euro,2022,2022-07-20,England Women's,Spain Women's,1.1.0,UEFA Women's Euro 2022
+3844385,53,106,UEFA Women's Euro,2022,2022-07-21,Germany Women's,Austria Women's,1.1.0,UEFA Women's Euro 2022
+3844386,53,106,UEFA Women's Euro,2022,2022-07-22,Sweden Women's,Belgium Women's,1.1.0,UEFA Women's Euro 2022
+3844387,53,106,UEFA Women's Euro,2022,2022-07-23,France Women's,Netherlands Women's,1.1.0,UEFA Women's Euro 2022
+3845506,53,106,UEFA Women's Euro,2022,2022-07-26,England Women's,Sweden Women's,1.1.0,UEFA Women's Euro 2022
+3845507,53,106,UEFA Women's Euro,2022,2022-07-27,Germany Women's,France Women's,1.1.0,UEFA Women's Euro 2022
+3847567,53,106,UEFA Women's Euro,2022,2022-07-31,England Women's,Germany Women's,1.1.0,UEFA Women's Euro 2022
+3998836,53,315,UEFA Women's Euro,2025,2025-07-02,Iceland Women's,WNT Finland,1.1.0,UEFA Women's Euro 2025
+3998837,53,315,UEFA Women's Euro,2025,2025-07-02,Switzerland Women's,Norway Women's,1.1.0,UEFA Women's Euro 2025
+3998838,53,315,UEFA Women's Euro,2025,2025-07-03,Belgium Women's,Italy Women's,1.1.0,UEFA Women's Euro 2025
+3998839,53,315,UEFA Women's Euro,2025,2025-07-03,Spain Women's,Portugal Women's,1.1.0,UEFA Women's Euro 2025
+3998840,53,315,UEFA Women's Euro,2025,2025-07-04,Germany Women's,Poland Women's,1.1.0,UEFA Women's Euro 2025
+3998841,53,315,UEFA Women's Euro,2025,2025-07-04,Denmark Women's,Sweden Women's,1.1.0,UEFA Women's Euro 2025
+3998842,53,315,UEFA Women's Euro,2025,2025-07-05,Wales W,Netherlands Women's,1.1.0,UEFA Women's Euro 2025
+3998843,53,315,UEFA Women's Euro,2025,2025-07-05,France Women's,England Women's,1.1.0,UEFA Women's Euro 2025
+3998844,53,315,UEFA Women's Euro,2025,2025-07-06,Switzerland Women's,Iceland Women's,1.1.0,UEFA Women's Euro 2025
+3998845,53,315,UEFA Women's Euro,2025,2025-07-06,Norway Women's,WNT Finland,1.1.0,UEFA Women's Euro 2025
+3998846,53,315,UEFA Women's Euro,2025,2025-07-07,Portugal Women's,Italy Women's,1.1.0,UEFA Women's Euro 2025
+3998847,53,315,UEFA Women's Euro,2025,2025-07-07,Spain Women's,Belgium Women's,1.1.0,UEFA Women's Euro 2025
+3998848,53,315,UEFA Women's Euro,2025,2025-07-08,Poland Women's,Sweden Women's,1.1.0,UEFA Women's Euro 2025
+3998849,53,315,UEFA Women's Euro,2025,2025-07-08,Germany Women's,Denmark Women's,1.1.0,UEFA Women's Euro 2025
+3998850,53,315,UEFA Women's Euro,2025,2025-07-09,France Women's,Wales W,1.1.0,UEFA Women's Euro 2025
+3998851,53,315,UEFA Women's Euro,2025,2025-07-09,England Women's,Netherlands Women's,1.1.0,UEFA Women's Euro 2025
+3998852,53,315,UEFA Women's Euro,2025,2025-07-10,WNT Finland,Switzerland Women's,1.1.0,UEFA Women's Euro 2025
+3998853,53,315,UEFA Women's Euro,2025,2025-07-10,Norway Women's,Iceland Women's,1.1.0,UEFA Women's Euro 2025
+3998854,53,315,UEFA Women's Euro,2025,2025-07-11,Portugal Women's,Belgium Women's,1.1.0,UEFA Women's Euro 2025
+3998855,53,315,UEFA Women's Euro,2025,2025-07-11,Italy Women's,Spain Women's,1.1.0,UEFA Women's Euro 2025
+3998856,53,315,UEFA Women's Euro,2025,2025-07-12,Sweden Women's,Germany Women's,1.1.0,UEFA Women's Euro 2025
+3998857,53,315,UEFA Women's Euro,2025,2025-07-12,Poland Women's,Denmark Women's,1.1.0,UEFA Women's Euro 2025
+3998858,53,315,UEFA Women's Euro,2025,2025-07-13,England Women's,Wales W,1.1.0,UEFA Women's Euro 2025
+3998859,53,315,UEFA Women's Euro,2025,2025-07-13,Netherlands Women's,France Women's,1.1.0,UEFA Women's Euro 2025
+4018354,53,315,UEFA Women's Euro,2025,2025-07-16,Norway Women's,Italy Women's,1.1.0,UEFA Women's Euro 2025
+4018355,53,315,UEFA Women's Euro,2025,2025-07-17,Sweden Women's,England Women's,1.1.0,UEFA Women's Euro 2025
+4018356,53,315,UEFA Women's Euro,2025,2025-07-18,Spain Women's,Switzerland Women's,1.1.0,UEFA Women's Euro 2025
+4018357,53,315,UEFA Women's Euro,2025,2025-07-19,France Women's,Germany Women's,1.1.0,UEFA Women's Euro 2025
+4020005,53,315,UEFA Women's Euro,2025,2025-07-22,England Women's,Italy Women's,1.1.0,UEFA Women's Euro 2025
+4020077,53,315,UEFA Women's Euro,2025,2025-07-23,Germany Women's,Spain Women's,1.1.0,UEFA Women's Euro 2025
+4020846,53,315,UEFA Women's Euro,2025,2025-07-27,England Women's,Spain Women's,1.1.0,UEFA Women's Euro 2025
+22921,72,30,Women's World Cup,2019,2019-06-07,France Women's,Korea Republic Women's,1.1.0,Women's World Cup 2019
+22924,72,30,Women's World Cup,2019,2019-06-08,Norway Women's,Nigeria Women's,1.1.0,Women's World Cup 2019
+22926,72,30,Women's World Cup,2019,2019-06-08,Germany Women's,China PR Women's,1.1.0,Women's World Cup 2019
+22930,72,30,Women's World Cup,2019,2019-06-08,Spain Women's,South Africa Women's,1.1.0,Women's World Cup 2019
+22933,72,30,Women's World Cup,2019,2019-06-09,Australia Women's,Italy Women's,1.1.0,Women's World Cup 2019
+22934,72,30,Women's World Cup,2019,2019-06-09,Brazil Women's,Jamaica Women's,1.1.0,Women's World Cup 2019
+22936,72,30,Women's World Cup,2019,2019-06-09,England Women's,Scotland W,1.1.0,Women's World Cup 2019
+22939,72,30,Women's World Cup,2019,2019-06-10,Canada Women's,Cameroon W,1.1.0,Women's World Cup 2019
+22940,72,30,Women's World Cup,2019,2019-06-10,Argentina Women's,Japan Women's,1.1.0,Women's World Cup 2019
+22942,72,30,Women's World Cup,2019,2019-06-11,New Zealand Women's,Netherlands Women's,1.1.0,Women's World Cup 2019
+22943,72,30,Women's World Cup,2019,2019-06-11,United States Women's,Thailand W,1.1.0,Women's World Cup 2019
+22944,72,30,Women's World Cup,2019,2019-06-11,Chile Women's,Sweden Women's,1.1.0,Women's World Cup 2019
+22945,72,30,Women's World Cup,2019,2019-06-12,Nigeria Women's,Korea Republic Women's,1.1.0,Women's World Cup 2019
+22948,72,30,Women's World Cup,2019,2019-06-12,France Women's,Norway Women's,1.1.0,Women's World Cup 2019
+22949,72,30,Women's World Cup,2019,2019-06-12,Germany Women's,Spain Women's,1.1.0,Women's World Cup 2019
+22955,72,30,Women's World Cup,2019,2019-06-13,Australia Women's,Brazil Women's,1.1.0,Women's World Cup 2019
+22956,72,30,Women's World Cup,2019,2019-06-13,South Africa Women's,China PR Women's,1.1.0,Women's World Cup 2019
+22961,72,30,Women's World Cup,2019,2019-06-14,Japan Women's,Scotland W,1.1.0,Women's World Cup 2019
+22962,72,30,Women's World Cup,2019,2019-06-14,England Women's,Argentina Women's,1.1.0,Women's World Cup 2019
+22963,72,30,Women's World Cup,2019,2019-06-14,Jamaica Women's,Italy Women's,1.1.0,Women's World Cup 2019
+22964,72,30,Women's World Cup,2019,2019-06-15,Netherlands Women's,Cameroon W,1.1.0,Women's World Cup 2019
+22966,72,30,Women's World Cup,2019,2019-06-15,Canada Women's,New Zealand Women's,1.1.0,Women's World Cup 2019
+22973,72,30,Women's World Cup,2019,2019-06-16,Sweden Women's,Thailand W,1.1.0,Women's World Cup 2019
+22974,72,30,Women's World Cup,2019,2019-06-16,United States Women's,Chile Women's,1.1.0,Women's World Cup 2019
+22980,72,30,Women's World Cup,2019,2019-06-17,Nigeria Women's,France Women's,1.1.0,Women's World Cup 2019
+22981,72,30,Women's World Cup,2019,2019-06-17,Korea Republic Women's,Norway Women's,1.1.0,Women's World Cup 2019
+22983,72,30,Women's World Cup,2019,2019-06-17,China PR Women's,Spain Women's,1.1.0,Women's World Cup 2019
+22984,72,30,Women's World Cup,2019,2019-06-17,South Africa Women's,Germany Women's,1.1.0,Women's World Cup 2019
+68311,72,30,Women's World Cup,2019,2019-06-18,Jamaica Women's,Australia Women's,1.1.0,Women's World Cup 2019
+68312,72,30,Women's World Cup,2019,2019-06-18,Italy Women's,Brazil Women's,1.1.0,Women's World Cup 2019
+68337,72,30,Women's World Cup,2019,2019-06-19,Japan Women's,England Women's,1.1.0,Women's World Cup 2019
+68338,72,30,Women's World Cup,2019,2019-06-19,Scotland W,Argentina Women's,1.1.0,Women's World Cup 2019
+68343,72,30,Women's World Cup,2019,2019-06-20,Thailand W,Chile Women's,1.1.0,Women's World Cup 2019
+68344,72,30,Women's World Cup,2019,2019-06-20,Netherlands Women's,Canada Women's,1.1.0,Women's World Cup 2019
+68345,72,30,Women's World Cup,2019,2019-06-20,Sweden Women's,United States Women's,1.1.0,Women's World Cup 2019
+68346,72,30,Women's World Cup,2019,2019-06-20,Cameroon W,New Zealand Women's,1.1.0,Women's World Cup 2019
+68355,72,30,Women's World Cup,2019,2019-06-22,Germany Women's,Nigeria Women's,1.1.0,Women's World Cup 2019
+68357,72,30,Women's World Cup,2019,2019-06-22,Norway Women's,Australia Women's,1.1.0,Women's World Cup 2019
+68362,72,30,Women's World Cup,2019,2019-06-23,England Women's,Cameroon W,1.1.0,Women's World Cup 2019
+69137,72,30,Women's World Cup,2019,2019-06-23,France Women's,Brazil Women's,1.1.0,Women's World Cup 2019
+69161,72,30,Women's World Cup,2019,2019-06-24,Spain Women's,United States Women's,1.1.0,Women's World Cup 2019
+69163,72,30,Women's World Cup,2019,2019-06-24,Sweden Women's,Canada Women's,1.1.0,Women's World Cup 2019
+69188,72,30,Women's World Cup,2019,2019-06-25,Netherlands Women's,Japan Women's,1.1.0,Women's World Cup 2019
+69191,72,30,Women's World Cup,2019,2019-06-25,Italy Women's,China PR Women's,1.1.0,Women's World Cup 2019
+69199,72,30,Women's World Cup,2019,2019-06-27,Norway Women's,England Women's,1.1.0,Women's World Cup 2019
+69202,72,30,Women's World Cup,2019,2019-06-28,France Women's,United States Women's,1.1.0,Women's World Cup 2019
+69205,72,30,Women's World Cup,2019,2019-06-29,Italy Women's,Netherlands Women's,1.1.0,Women's World Cup 2019
+69208,72,30,Women's World Cup,2019,2019-06-29,Germany Women's,Sweden Women's,1.1.0,Women's World Cup 2019
+69258,72,30,Women's World Cup,2019,2019-07-02,England Women's,United States Women's,1.1.0,Women's World Cup 2019
+69284,72,30,Women's World Cup,2019,2019-07-03,Netherlands Women's,Sweden Women's,1.1.0,Women's World Cup 2019
+69301,72,30,Women's World Cup,2019,2019-07-06,England Women's,Sweden Women's,1.1.0,Women's World Cup 2019
+69321,72,30,Women's World Cup,2019,2019-07-07,United States Women's,Netherlands Women's,1.1.0,Women's World Cup 2019
+3893787,72,107,Women's World Cup,2023,2023-07-20,New Zealand Women's,Norway Women's,1.1.0,Women's World Cup 2023
+3893788,72,107,Women's World Cup,2023,2023-07-20,Australia Women's,Republic of Ireland Women's,1.1.0,Women's World Cup 2023
+3893789,72,107,Women's World Cup,2023,2023-07-21,Philippines Women's,Switzerland Women's,1.1.0,Women's World Cup 2023
+3893790,72,107,Women's World Cup,2023,2023-07-21,Nigeria Women's,Canada Women's,1.1.0,Women's World Cup 2023
+3893791,72,107,Women's World Cup,2023,2023-07-21,Spain Women's,Costa Rica Women's,1.1.0,Women's World Cup 2023
+3893792,72,107,Women's World Cup,2023,2023-07-22,United States Women's,Vietnam Women's,1.1.0,Women's World Cup 2023
+3893793,72,107,Women's World Cup,2023,2023-07-22,Zambia W,Japan Women's,1.1.0,Women's World Cup 2023
+3893794,72,107,Women's World Cup,2023,2023-07-22,England Women's,Haiti Women's,1.1.0,Women's World Cup 2023
+3893795,72,107,Women's World Cup,2023,2023-07-22,Denmark Women's,China PR Women's,1.1.0,Women's World Cup 2023
+3893796,72,107,Women's World Cup,2023,2023-07-23,Sweden Women's,South Africa Women's,1.1.0,Women's World Cup 2023
+3893797,72,107,Women's World Cup,2023,2023-07-23,Netherlands Women's,Portugal Women's,1.1.0,Women's World Cup 2023
+3893798,72,107,Women's World Cup,2023,2023-07-23,France Women's,Jamaica Women's,1.1.0,Women's World Cup 2023
+3893799,72,107,Women's World Cup,2023,2023-07-24,Germany Women's,Morocco Women's,1.1.0,Women's World Cup 2023
+3893800,72,107,Women's World Cup,2023,2023-07-24,Italy Women's,Argentina Women's,1.1.0,Women's World Cup 2023
+3893801,72,107,Women's World Cup,2023,2023-07-24,Brazil Women's,Panama Women's,1.1.0,Women's World Cup 2023
+3893802,72,107,Women's World Cup,2023,2023-07-25,Colombia Women's,Korea Republic Women's,1.1.0,Women's World Cup 2023
+3893803,72,107,Women's World Cup,2023,2023-07-25,New Zealand Women's,Philippines Women's,1.1.0,Women's World Cup 2023
+3893804,72,107,Women's World Cup,2023,2023-07-25,Switzerland Women's,Norway Women's,1.1.0,Women's World Cup 2023
+3893805,72,107,Women's World Cup,2023,2023-07-26,Japan Women's,Costa Rica Women's,1.1.0,Women's World Cup 2023
+3893806,72,107,Women's World Cup,2023,2023-07-26,Spain Women's,Zambia W,1.1.0,Women's World Cup 2023
+3893807,72,107,Women's World Cup,2023,2023-07-26,Canada Women's,Republic of Ireland Women's,1.1.0,Women's World Cup 2023
+3893808,72,107,Women's World Cup,2023,2023-07-27,United States Women's,Netherlands Women's,1.1.0,Women's World Cup 2023
+3893809,72,107,Women's World Cup,2023,2023-07-27,Australia Women's,Nigeria Women's,1.1.0,Women's World Cup 2023
+3893810,72,107,Women's World Cup,2023,2023-07-27,Portugal Women's,Vietnam Women's,1.1.0,Women's World Cup 2023
+3893811,72,107,Women's World Cup,2023,2023-07-28,England Women's,Denmark Women's,1.1.0,Women's World Cup 2023
+3893812,72,107,Women's World Cup,2023,2023-07-28,Argentina Women's,South Africa Women's,1.1.0,Women's World Cup 2023
+3893813,72,107,Women's World Cup,2023,2023-07-28,China PR Women's,Haiti Women's,1.1.0,Women's World Cup 2023
+3893814,72,107,Women's World Cup,2023,2023-07-29,Sweden Women's,Italy Women's,1.1.0,Women's World Cup 2023
+3893815,72,107,Women's World Cup,2023,2023-07-29,France Women's,Brazil Women's,1.1.0,Women's World Cup 2023
+3893816,72,107,Women's World Cup,2023,2023-07-29,Panama Women's,Jamaica Women's,1.1.0,Women's World Cup 2023
+3893817,72,107,Women's World Cup,2023,2023-07-30,Switzerland Women's,New Zealand Women's,1.1.0,Women's World Cup 2023
+3893818,72,107,Women's World Cup,2023,2023-07-30,Germany Women's,Colombia Women's,1.1.0,Women's World Cup 2023
+3893819,72,107,Women's World Cup,2023,2023-07-30,Korea Republic Women's,Morocco Women's,1.1.0,Women's World Cup 2023
+3893820,72,107,Women's World Cup,2023,2023-07-30,Norway Women's,Philippines Women's,1.1.0,Women's World Cup 2023
+3893821,72,107,Women's World Cup,2023,2023-07-31,Canada Women's,Australia Women's,1.1.0,Women's World Cup 2023
+3893822,72,107,Women's World Cup,2023,2023-07-31,Japan Women's,Spain Women's,1.1.0,Women's World Cup 2023
+3893823,72,107,Women's World Cup,2023,2023-07-31,Costa Rica Women's,Zambia W,1.1.0,Women's World Cup 2023
+3893824,72,107,Women's World Cup,2023,2023-07-31,Republic of Ireland Women's,Nigeria Women's,1.1.0,Women's World Cup 2023
+3893825,72,107,Women's World Cup,2023,2023-08-01,Haiti Women's,Denmark Women's,1.1.0,Women's World Cup 2023
+3893826,72,107,Women's World Cup,2023,2023-08-01,Portugal Women's,United States Women's,1.1.0,Women's World Cup 2023
+3893827,72,107,Women's World Cup,2023,2023-08-01,Vietnam Women's,Netherlands Women's,1.1.0,Women's World Cup 2023
+3893828,72,107,Women's World Cup,2023,2023-08-01,China PR Women's,England Women's,1.1.0,Women's World Cup 2023
+3893829,72,107,Women's World Cup,2023,2023-08-02,Panama Women's,France Women's,1.1.0,Women's World Cup 2023
+3893830,72,107,Women's World Cup,2023,2023-08-02,Argentina Women's,Sweden Women's,1.1.0,Women's World Cup 2023
+3893831,72,107,Women's World Cup,2023,2023-08-02,South Africa Women's,Italy Women's,1.1.0,Women's World Cup 2023
+3893832,72,107,Women's World Cup,2023,2023-08-02,Jamaica Women's,Brazil Women's,1.1.0,Women's World Cup 2023
+3893833,72,107,Women's World Cup,2023,2023-08-03,Korea Republic Women's,Germany Women's,1.1.0,Women's World Cup 2023
+3893834,72,107,Women's World Cup,2023,2023-08-03,Morocco Women's,Colombia Women's,1.1.0,Women's World Cup 2023
+3901733,72,107,Women's World Cup,2023,2023-08-05,Switzerland Women's,Spain Women's,1.1.0,Women's World Cup 2023
+3901734,72,107,Women's World Cup,2023,2023-08-05,Japan Women's,Norway Women's,1.1.0,Women's World Cup 2023
+3901796,72,107,Women's World Cup,2023,2023-08-06,Netherlands Women's,South Africa Women's,1.1.0,Women's World Cup 2023
+3901797,72,107,Women's World Cup,2023,2023-08-06,Sweden Women's,United States Women's,1.1.0,Women's World Cup 2023
+3901735,72,107,Women's World Cup,2023,2023-08-07,England Women's,Nigeria Women's,1.1.0,Women's World Cup 2023
+3901736,72,107,Women's World Cup,2023,2023-08-07,Australia Women's,Denmark Women's,1.1.0,Women's World Cup 2023
+3901832,72,107,Women's World Cup,2023,2023-08-08,Colombia Women's,Jamaica Women's,1.1.0,Women's World Cup 2023
+3901833,72,107,Women's World Cup,2023,2023-08-08,France Women's,Morocco Women's,1.1.0,Women's World Cup 2023
+3902239,72,107,Women's World Cup,2023,2023-08-11,Japan Women's,Sweden Women's,1.1.0,Women's World Cup 2023
+3902240,72,107,Women's World Cup,2023,2023-08-11,Spain Women's,Netherlands Women's,1.1.0,Women's World Cup 2023
+3902967,72,107,Women's World Cup,2023,2023-08-12,England Women's,Colombia Women's,1.1.0,Women's World Cup 2023
+3902968,72,107,Women's World Cup,2023,2023-08-12,Australia Women's,France Women's,1.1.0,Women's World Cup 2023
+3904628,72,107,Women's World Cup,2023,2023-08-15,Spain Women's,Sweden Women's,1.1.0,Women's World Cup 2023
+3904629,72,107,Women's World Cup,2023,2023-08-16,Australia Women's,England Women's,1.1.0,Women's World Cup 2023
+3906389,72,107,Women's World Cup,2023,2023-08-19,Sweden Women's,Australia Women's,1.1.0,Women's World Cup 2023
+3906390,72,107,Women's World Cup,2023,2023-08-20,Spain Women's,England Women's,1.1.0,Women's World Cup 2023
