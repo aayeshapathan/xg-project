@@ -75,7 +75,7 @@ The main conclusions, with 95% intervals from a paired bootstrap over matches:
 
 ### Step 1: Get the code
 ```bash
-git clone https://github.com/YOUR-USERNAME/xg-project.git
+git clone https://github.com/aayeshapathan/xg-project.git
 cd xg-project
 ```
 Or download the ZIP from GitHub (green **Code** button, then **Download ZIP**) and open a terminal in the folder.
