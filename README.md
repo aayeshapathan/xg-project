@@ -4,11 +4,13 @@
 
 Paper: [`report/final_report.pdf`](report/final_report.pdf) (ACM `sigconf`, 15 pages)
 
-This is sub-project **P2-a: An open, calibrated xG model** of the CARDS research program *From Pixels to Decisions: A Research Program in Real-Time, Large-Scale Soccer Analytics*.
+**Research question:** What do player positions at the moment of a shot add to an expected goals (xG) model, and does that benefit carry over to competitions the model has never seen?
 
-> **The answer in one line:** knowing where the goalkeeper and defenders stand when a shot is taken (the StatsBomb *freeze-frame*) is the only feature group that reliably improves an expected goals (xG) model. With it, a simple open model trained only on free data matches StatsBomb's own commercial xG on five men's tournaments it never saw, and its probabilities are well calibrated without any correction.
+> **Short answer:** Knowing where the goalkeeper and defenders stand when a shot is taken (the StatsBomb *freeze-frame*) improves an xG model far more than passing, rebound or match information. With those positions, a simple open model trained only on free data performs about as well as StatsBomb's own commercial xG on five men's tournaments it never saw. Its probabilities are also realistic overall: it predicted about 543 goals, and 533 were scored.
 
-![Log loss for feature sets A to D](figures/fig_ablation.png)
+![Model error (log loss) for feature sets A to D, on the training leagues and on the unseen tournaments](figures/fig_ablation.png)
+
+*Model error (log loss, lower is better) as more information is added. The big drop from A to B comes from adding player positions. Adding passing (C) helps only a little, and rebound and match context (D) do not help. The green dashed line is StatsBomb's own xG.*
 
 ---
 
@@ -22,9 +24,9 @@ An xG model gives every shot a probability of becoming a goal. This project buil
 
 The model is for men's football. Two models are compared: logistic regression (LR) and gradient boosting (GB).
 
-## How this project meets the P2-a brief
+## What this project covers
 
-| P2-a asks for | Where it is |
+| Part of the project | Where it is |
 |---|---|
 | Train on the StatsBomb open corpus | 52,669 non-penalty shots from 2,124 matches (training: 37,487 shots, 1,517 matches) |
 | Location, body part, technique, pressure flags, freeze-frames (goalkeeper, defenders in the shooting cone) | 41 features in 5 groups, Section 4 of the paper |
@@ -69,7 +71,7 @@ The main conclusions, with 95% intervals from a paired bootstrap over matches:
 ## Try it on your own computer
 
 ### What you need
-- Python 3.10 or newer (tested on 3.13)
+- Python 3.12 or newer (the paper used 3.14)
 - An internet connection: the first run downloads about 2,100 match files from StatsBomb's GitHub
 - About 15–20 minutes and 1 GB of free disk space
 
